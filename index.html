@@ -251,6 +251,13 @@ footer a{color:#fff}
     <h3>National</h3>
     <div class="res" id="r-nat"></div>
   </div></div>
+  <div class="band" id="retaliation"><div class="wrap prose">
+    <h3>What counts as retaliation?</h3>
+    <p>Retaliation is when a school makes things harder for a family, or for a child, because a parent spoke up. Federal rules forbid it. Under Section 504, a school that receives federal money may not intimidate, threaten, coerce, or discriminate against anyone because they filed a complaint or took part in an investigation or hearing (<a href="https://www.law.cornell.edu/cfr/text/34/104.61" target="_blank" rel="noopener">34 CFR 104.61</a>, which adopts <a href="https://www.law.cornell.edu/cfr/text/34/100.7" target="_blank" rel="noopener">34 CFR 100.7(e)</a>). The ADA rules for public schools and other public agencies also protect anyone who opposes disability discrimination, takes part in a complaint, exercises their rights, or helps someone else exercise theirs (<a href="https://www.law.cornell.edu/cfr/text/28/35.134" target="_blank" rel="noopener">28 CFR 35.134</a>).</p>
+    <p>It is often quiet. It can look like emails that stop getting answered, meetings scheduled around you, sudden discipline for your child, services cut, being told you can only talk to one person, being barred from campus, or a report to child protective services. Wrightslaw describes it as hard to detect and often escalating, from delay, to bluffing about what a parent is allowed to do, to outright punishment.</p>
+    <p>If you think it is happening, keep everything in writing and write down dates: what you did, like requesting an evaluation or filing a complaint, and what changed afterward. You can file a retaliation complaint with the federal Office for Civil Rights, generally within 180 calendar days (<a href="https://www.ed.gov/laws-and-policy/civil-rights-laws/file-complaint/questions-and-answers-ocrs-complaint-process" target="_blank" rel="noopener">OCR</a>), and many state civil rights agencies take these complaints too. Your state's parent center or disability rights agency, listed below, can help you think it through. This is general information, not legal advice.</p>
+    <p class="note">Credit: this section draws on <a href="https://www.wrightslaw.com/info/retal.primer.htm" target="_blank" rel="noopener">"Retaliation: A Primer" from Wrightslaw</a>, which we recommend reading in full.</p>
+  </div></div>
   <div class="band lil"><div class="wrap">
     <div class="pick">
       <div><h3>In your state</h3><p class="note" style="margin:6px 0 0">Every state has a parent center, a disability rights agency, and a special education complaint process run by the state education agency. Most also have a civil rights agency.</p></div>
@@ -333,7 +340,7 @@ const FORM=[
  {id:"consent",q:"Before you submit",t:"check",o:["I agree that a reviewed, anonymized version of my story may be published","I understand identifying details will be removed and my story may be shortened","This is true to the best of my knowledge","I am the parent or caregiver of the child described"]}
 ];
 const fq=(f,i)=>{
-  if(f.s)return `<div class="sec">${esc(f.s)}</div>`;
+  if(f.s)return `<div class="sec">${esc(f.s)}</div>`+(f.s==='Retaliation'?'<p class="help" style="margin:-8px 0 0">Not sure if something counts? See <a href="#resources" data-jump="retaliation">What counts as retaliation</a> on the Resources page.</p>':'');
   const help=f.h?`<p class="help">${esc(f.h)}</p>`:'';
   if(f.t==='select')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<select id="q-${f.id}" name="${f.id}"><option value="">Choose one</option>${f.o.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`;
   if(f.t==='text')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<input type="${f.id==='email'?'email':'text'}" id="q-${f.id}" name="${f.id}"></div>`;
@@ -549,7 +556,9 @@ const VIEWS=['home','share','patterns','resources','disclaimer'];
 const route=()=>{const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'home';
   VIEWS.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('nav .links a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  window.scrollTo(0,0)};
+  const j=window.__jump;window.__jump=null;const je=j&&document.getElementById(j);
+  if(je)setTimeout(()=>je.scrollIntoView({block:'start'}),0);else window.scrollTo(0,0)};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-jump]');if(!a)return;window.__jump=a.dataset.jump;if(location.hash===a.getAttribute('href')){e.preventDefault();route()}});
 window.addEventListener('hashchange',route);route();
 }
 </script>
