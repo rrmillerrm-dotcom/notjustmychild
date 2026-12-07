@@ -120,6 +120,8 @@ nav .links a:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px so
 .emptybox.static p{color:var(--soft)}
 .prose p{font-size:17px}
 .prose h3{margin:26px 0 8px}
+.prose ul{margin:8px 0 0;padding-left:22px}.prose li{font-size:17px;margin:6px 0;line-height:1.5}
+.crisis{border-left:4px solid var(--coral,#ff6b57);background:var(--lil);padding:14px 18px;border-radius:8px;margin:18px 0 0}.crisis p{margin:0}
 footer{background:var(--plum);color:#eadcf2;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 footer a{color:#fff}
@@ -134,7 +136,7 @@ footer a{color:#fff}
 <nav><div class="wrap">
   <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" xmlns:c2pa="http://c2pa.org/manifest"><rect width="64" height="64" rx="14" fill="#34193a"/><g stroke-linecap="round" stroke-width="6" fill="none"><line x1="27" y1="13" x2="22" y2="51" stroke="#f3ebf7"/><line x1="43" y1="13" x2="38" y2="51" stroke="#f3ebf7"/><line x1="13" y1="38" x2="49" y2="38" stroke="#f3ebf7"/><line x1="15" y1="26" x2="51" y2="26" stroke="#ff6b57"/></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozM2Q4NWMxNS1lZjBhLTRmY2QtOTJhZS00ZjllZDE5NmExNzgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaAVndJEzq2OUjpyF3xj1XkkAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozMDQzY2I4YS00OTZjLTQ1OGItOTZjYy1mNGEzZjhlMGFjZDdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNodDf18iNGQ4o8gLHDRw5pBAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggWaUoh0GM5lVnTTCgeMSj9GS3URqiEUZmvIEp5SvWxrKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaF9kW/woVJfE+cDbZ77F1jsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIG4khtA6a3mq0xV5Nr+DjXufVAEveJ05kW3Uk971b3U6ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQHLZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjMzZDg1YzE1LWVmMGEtNGZjZC05MmFlLTRmOWVkMTk2YTE3OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmMyMmQxNTU0LThmZjAtNDVjZS1hYmUzLTQ1OTEzYzU2ZjY0MXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBZpSiHQYzmVWdNMKB4xKP0ZLdRGqIRRma8gSnlK9bGsqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg+JIoyq6FjBFsWC8WtHP+ffk+ZBFVx/QJ9+ZzF0mSoLSiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggv3ZZfZh9UuWEorw9WQOsFSulf4rInDn4hzJpNSjpQ/V0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDxZwNgp/cftYCaJs0MiRCWDFADE06ZG5qsBDGA7SYn4gMBzUvVfZKvtMO9XLUDWgmjKfmhLEntjJbxnZEMIhd8=</c2pa:manifest></metadata></svg></span><span><span class="vh">#</span><b>NotJust</b>MyChild</span></a>
   <div class="links">
-    <a href="#home">Home</a><a href="#share">Share your story</a><a href="#patterns">Patterns</a><a href="#resources">Resources</a><a href="#disclaimer">Disclaimer</a>
+    <a href="#home">Home</a><a href="#share">Share your story</a><a href="#patterns">Patterns</a><a href="#resources">Resources</a><a href="#care">Taking care of you</a><a href="#disclaimer">Disclaimer</a>
   </div>
 </div></nav>
 
@@ -162,14 +164,18 @@ footer a{color:#fff}
 
   <div class="band"><div class="wrap mission">
     <blockquote>
-      <p>We believe in public education. Our kids belong in public schools, and most of us have met teachers and staff who fought hard for them. This is not a campaign against public education. It's a place for the parents of children with disabilities who were harmed when the system that was supposed to protect them didn't: evaluations delayed, notices that never came, records withheld, families punished for speaking up.</p>
       <p>For years, each of us thought it was just our child and just our district. It wasn't. We share our stories anonymously so that no parent has to face this alone, and so the patterns become impossible to ignore. Sharing is about support, accountability, and making the law work the way it was written, for every child.</p>
+      <p>We believe in public education. Our kids belong in public schools, and most of us have met teachers and staff who fought hard for them. This is not a campaign against public education. It's a place for the parents of children with disabilities who were harmed when the system that was supposed to protect them didn't: evaluations delayed, notices that never came, records withheld, families punished for speaking up.</p>
     </blockquote>
     <div class="steps">
       <div><h3>You share</h3><p>A short form asks where, when, and what the district did. Your name and your child's name are never published.</p></div>
       <div><h3>We review</h3><p>Every story is read before it goes live. We remove anything that could identify a child, a family, or an individual staff member.</p></div>
       <div><h3>The pattern shows</h3><p>Your story joins the map and the counts on the Patterns page, so the next parent can see it isn't just them.</p></div>
     </div>
+  </div></div>
+
+  <div class="band lil"><div class="wrap">
+    <p style="font-size:19px;margin:0">Speaking up for your child can take a real toll. <a href="#care">You're not alone in how this feels.</a></p>
   </div></div>
 
   <div class="band lil" id="stories-band"><div class="wrap">
@@ -206,6 +212,7 @@ footer a{color:#fff}
       <div class="thanks" id="thanks" hidden tabindex="-1">
         <h3>Thank you. Your story is in.</h3>
         <p>We read every story before anything is published, and we take out names and details that could identify your family. You are not alone in this.</p>
+        <p>Writing it down can stir things up. If it did, <a href="#care">here are some ways to take care of yourself</a>.</p>
         <p><a class="btn" href="#patterns">See the patterns</a> <a class="btn ghost" href="#resources">Find help in your state</a></p>
       </div>
     </div>
@@ -258,6 +265,7 @@ footer a{color:#fff}
     <p>It is often quiet. It can look like emails that stop getting answered, meetings scheduled around you, sudden discipline for your child, services cut, being told you can only talk to one person, being barred from campus, or a report to child protective services. Wrightslaw describes it as hard to detect and often escalating, from delay, to bluffing about what a parent is allowed to do, to outright punishment.</p>
     <p>If you think it is happening, keep everything in writing and write down dates: what you did, like requesting an evaluation or filing a complaint, and what changed afterward. You can file a retaliation complaint with the federal Office for Civil Rights, generally within 180 calendar days (<a href="https://www.ed.gov/laws-and-policy/civil-rights-laws/file-complaint/questions-and-answers-ocrs-complaint-process" target="_blank" rel="noopener">OCR</a>), and many state civil rights agencies take these complaints too. Your state's parent center or disability rights agency, listed below, can help you think it through. This is general information, not legal advice.</p>
     <p class="note">Credit: this section draws on <a href="https://www.wrightslaw.com/info/retal.primer.htm" target="_blank" rel="noopener">"Retaliation: A Primer" from Wrightslaw</a>, which we recommend reading in full.</p>
+    <p><strong>Speaking up can take a toll.</strong> See <a href="#care">Taking care of you</a> for signs to watch for in you and your child, and where to find support.</p>
   </div></div>
   <div class="band lil"><div class="wrap">
     <div class="pick">
@@ -271,6 +279,85 @@ footer a{color:#fff}
     <h3>Washington State, in more detail</h3>
     <div class="res" id="r-wa"></div>
     <p class="note" style="margin-top:24px">Links checked December 2026 against each agency's site or an official directory (ACL for disability rights agencies, the Center for Parent Information and Resources for parent centers, the Advocacy Institute's state complaint list for education agencies). Listing an organization doesn't mean it endorses this site. If a link is broken, tell us.</p>
+  </div></div>
+</section>
+
+<!-- TAKING CARE OF YOU -->
+<section class="view" id="v-care">
+  <div class="pagehead band"><div class="wrap">
+    <h2>When speaking up costs you</h2>
+    <p>You asked for an evaluation, the records, or a meeting. Maybe you filed a complaint. Then things changed, and now you dread seeing the school's name on your phone.</p>
+  </div></div>
+  <div class="band"><div class="wrap prose">
+    <p>"Retaliation trauma" isn't a medical diagnosis. But research on what happens when an institution people depend on turns on them fits what parents describe. You're not overreacting, and you're not alone.</p>
+    <div class="crisis"><p><strong>In crisis?</strong> Call or text <strong>988</strong>, or text HOME to <strong>741741</strong>. If someone is in danger, call 911.</p></div>
+
+    <h3>Why it hits so hard</h3>
+    <ul>
+      <li><strong>Institutional betrayal.</strong> When a system you depend on harms you, or punishes you for speaking up, it can make the harm worse. (Smith and Freyd)</li>
+      <li><strong>Moral injury.</strong> A betrayal of what's right, by people with authority, when the stakes are high. It often shows up as shame, rage, and lost trust. (Shay; Litz)</li>
+      <li><strong>You can't just leave.</strong> Your child still goes to that school. Feeling trapped is part of the harm.</li>
+      <li><strong>Whistleblower retaliation.</strong> Speaking up about a school breaking the law is a form of whistleblowing. Researchers who interviewed 72 former whistleblowers found that most were marginalized (78%) or faced counter-accusations (76%), and they link retaliation to trauma and moral injury. Their list of tactics includes gaslighting, shunning, and being made out to be the problem. (Garrick and Buck; Whistleblowers of America)</li>
+      <li><strong>You were already carrying a lot.</strong> Parents of kids with disabilities often start with more stress, and parents in school disputes report harm to their health, work, and family. (Hayes and Watson; Cullen and Lindsay; Rossetti and colleagues)</li>
+    </ul>
+
+    <h3>Signs in you</h3>
+    <ul>
+      <li>Your body jumps when the school calls or emails</li>
+      <li>Avoiding email, or checking it constantly</li>
+      <li>Poor sleep, headaches, stomach trouble, getting sick more</li>
+      <li>Going numb or far away in meetings, then replaying them for days</li>
+      <li>Always on alert, documenting everything</li>
+      <li>Doubting your own memory when the school's story doesn't match yours</li>
+      <li>Feeling like the bad guy for asking</li>
+      <li>Shame, guilt, or rage that surprises you</li>
+      <li>Pulling away from other parents and friends</li>
+      <li>Work suffering because advocacy became a second job</li>
+      <li>Feeling completely alone</li>
+    </ul>
+
+    <h3>Signs in your child</h3>
+    <p>These can overlap with a disability or ordinary stress, so notice them without treating them as proof. (National Child Traumatic Stress Network)</p>
+    <ul>
+      <li>Missing school or not wanting to go</li>
+      <li>More worry, clinginess, or irritability</li>
+      <li>Headaches or stomachaches</li>
+      <li>Trouble sleeping or concentrating</li>
+      <li>Pulling away from friends or activities</li>
+      <li>Angry outbursts or new trouble with authority</li>
+    </ul>
+    <p>Write down when changes started next to your school timeline. If your child talks about hurting themselves, use the crisis lines above right away.</p>
+
+    <h3>What helps</h3>
+    <ul>
+      <li><strong>Being believed.</strong> Read other parents' stories, and <a href="#share">share yours</a>.</li>
+      <li><strong>Grieving it.</strong> You trusted this school. Losing that trust is a real loss.</li>
+      <li><strong>Writing it down.</strong> A dated timeline helps your case and lightens what you carry. See <a href="#resources" data-jump="retaliation">What counts as retaliation</a>.</li>
+      <li><strong>Finding your people.</strong> Isolation is the tactic.</li>
+      <li><strong>Support for you.</strong> A therapist who works with trauma. Body-based approaches can help with the bracing and the numbness.</li>
+      <li><strong>Taking breaks.</strong> Stepping back for a week isn't giving up on your child.</li>
+      <li><strong>Telling your child it's not their fault.</strong></li>
+    </ul>
+
+    <h3>Get support</h3>
+    <ul>
+      <li><strong>In crisis:</strong> call or text 988, or text HOME to 741741. If someone is in danger, call 911.</li>
+      <li><strong>Another parent who gets it:</strong> <a href="https://www.p2pusa.org/parents/" target="_blank" rel="noopener">Parent to Parent USA</a></li>
+      <li><strong>Peer support after retaliation:</strong> <a href="https://www.whistleblowersofamerica.org/" target="_blank" rel="noopener">Whistleblowers of America</a> offers free peer support for people who were retaliated against for speaking up, and has a <a href="https://www.whistleblowersofamerica.org/learn-more/student-resources" target="_blank" rel="noopener">student resources page</a>.</li>
+      <li><strong>Your state's parent center:</strong> <a href="https://www.parentcenterhub.org/find-your-center/" target="_blank" rel="noopener">find yours here</a>. In Washington, <a href="https://wapave.org/" target="_blank" rel="noopener">PAVE</a>.</li>
+      <li><strong>A therapist:</strong> ask your doctor or insurance for someone who works with trauma.</li>
+    </ul>
+    <p class="note">This is general information, not medical or legal advice. Listing an organization doesn't mean it endorses this site.</p>
+
+    <h3>Sources</h3>
+    <p class="note">Smith, C. P., and Freyd, J. J. (2014). <a href="https://president.uoregon.edu/sites/cosmic1-stage.uoregon.edu/files/institutional_betrayal-smith_freyd.pdf" target="_blank" rel="noopener">Institutional betrayal</a>. <em>American Psychologist, 69</em>, 575 to 587. See also <a href="https://dynamic.uoregon.edu/jjf/institutionalbetrayal/" target="_blank" rel="noopener">Freyd's institutional betrayal research page</a>.<br>
+    Shay, J. (2014). Moral injury. <em>Psychoanalytic Psychology, 31</em>(2), 182 to 191.<br>
+    Litz, B. T., and colleagues (2009). <a href="https://sites.bu.edu/litzlab/files/2023/04/Moral-injury-and-moral-repair-in-war-veterans-Litz-2009.pdf" target="_blank" rel="noopener">Moral injury and moral repair in war veterans</a>. <em>Clinical Psychology Review, 29</em>, 695 to 706.<br>
+    Garrick, J., and Buck, M. Interviews with 72 former whistleblowers, as reported in <a href="https://whistleblowersblog.org/features/diagnosing-retaliation-the-traumatizing-and-insidious-effects-of-whistleblowing/" target="_blank" rel="noopener">Diagnosing retaliation</a>, Whistleblower Network News (2022).<br>
+    Hayes, S. A., and Watson, S. L. (2013). <a href="https://link.springer.com/doi/10.1007/s10803-012-1604-y" target="_blank" rel="noopener">The impact of parenting stress</a>. <em>Journal of Autism and Developmental Disorders, 43</em>, 629 to 642.<br>
+    Cullen, M. A., and Lindsay, G. (2019). <a href="https://frontiersin.org/articles/10.3389/feduc.2019.00077/full" target="_blank" rel="noopener">Special educational needs: Understanding drivers of complaints and disagreements in the English system</a>. <em>Frontiers in Education, 4</em>, 77.<br>
+    Rossetti, Z., Burke, M. M., and colleagues (2021). Parent perceptions of the advocacy expectation in special education. <em>Exceptional Children, 87</em>(4), 438 to 457.<br>
+    National Child Traumatic Stress Network. <a href="https://www.isbe.net/Documents/trauma-elementary.pdf" target="_blank" rel="noopener">Psychological and behavioral impact of trauma: Elementary school students</a>.</p>
   </div></div>
 </section>
 
@@ -298,7 +385,7 @@ footer a{color:#fff}
 
 <footer class="band"><div class="wrap">
   <div><strong style="color:#fff;font-family:Fraunces,serif;font-size:20px">#NotJustMyChild</strong><br>Pro public education. Pro child. Pro parent.</div>
-  <div><a href="#share">Share your story</a> · <a href="#resources">Resources</a> · <a href="#disclaimer">Disclaimer</a></div>
+  <div><a href="#share">Share your story</a> · <a href="#resources">Resources</a> · <a href="#care">Taking care of you</a> · <a href="#disclaimer">Disclaimer</a></div>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
 
@@ -342,7 +429,7 @@ const FORM=[
  {id:"consent",q:"Before you submit",t:"check",o:["I agree that a reviewed, anonymized version of my story may be published","I understand identifying details will be removed and my story may be shortened","This is true to the best of my knowledge","I am the parent or caregiver of the child described"]}
 ];
 const fq=(f,i)=>{
-  if(f.s)return `<div class="sec">${esc(f.s)}</div>`+(f.s==='Retaliation'?'<p class="help" style="margin:-8px 0 0">Not sure if something counts? See <a href="#resources" data-jump="retaliation">What counts as retaliation</a> on the Resources page.</p>':'');
+  if(f.s)return `<div class="sec">${esc(f.s)}</div>`+(f.s==='Retaliation'?'<p class="help" style="margin:-8px 0 0">Not sure if something counts? See <a href="#resources" data-jump="retaliation">What counts as retaliation</a> on the Resources page. If this is wearing on you or your child, see <a href="#care">Taking care of you</a>.</p>':'');
   const help=f.h?`<p class="help">${esc(f.h)}</p>`:'';
   if(f.t==='select')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<select id="q-${f.id}" name="${f.id}"><option value="">Choose one</option>${f.o.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`;
   if(f.t==='text')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<input type="${f.id==='email'?'email':'text'}" id="q-${f.id}" name="${f.id}"></div>`;
@@ -563,7 +650,7 @@ document.getElementById('r-nat').innerHTML=NAT.map(rc).join('');
 document.getElementById('r-wa').innerHTML=WA.map(rc).join('');
 
 /* Hash routing: each view becomes its own page on GitHub Pages */
-const VIEWS=['home','share','patterns','resources','disclaimer'];
+const VIEWS=['home','share','patterns','resources','care','disclaimer'];
 const route=()=>{const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'home';
   VIEWS.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('nav .links a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
