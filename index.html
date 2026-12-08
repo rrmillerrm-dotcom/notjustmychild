@@ -193,7 +193,7 @@ footer a{color:#fff}
   <div class="band"><div class="wrap two">
     <div class="sticky">
       <h3>Before you start</h3>
-      <p>Use the district's name if you're comfortable, but please leave out your child's name, school, teachers, staff names, and dates exact enough to identify your family. We will remove them if they slip in.</p>
+      <p>Please leave out the name of your district, your child's name, school, teachers, staff names, and dates exact enough to identify your family. We will remove them if they slip in.</p>
       <p>Write what happened and what you have in writing. "The district never sent Prior Written Notice after the March meeting" is stronger, and safer, than a description of someone's character.</p>
       <p>Describe actions, not people. Instead of naming or describing a teacher, principal, or case manager, say "the school" or "the district."</p>
       <p>We protect every submission and never publish your contact details or raw answers. Still, no website can promise a court would never order its records released, so leave out anything you would not want seen by the district.</p>
@@ -280,7 +280,7 @@ footer a{color:#fff}
   <div class="band"><div class="wrap prose">
     <p>Stories on this site are personal accounts submitted by parents and caregivers. They describe each contributor's own experience and opinions. They are not findings of fact, have not been adjudicated, and do not represent the views of any organization listed on the Resources page.</p>
     <h3>How stories are handled</h3>
-    <p>Every submission is reviewed before publication. We remove names of children, families, and individual staff, along with any school, date, or detail that could identify a child. School districts may be named because they are public agencies responsible for following the law. Individual employees are never named.</p>
+    <p>Every submission is reviewed before publication. We remove names of children, families, and individual staff, along with any school, date, or detail that could identify a child. We do not name school districts, schools, or individual employees. The map shows only a state and a general area.</p>
     <h3>How we edit</h3>
     <p>We edit only by removing words: identifying details, names, and anything that describes an individual employee. We do not add to stories, combine them, or change what a contributor said.</p>
     <h3>Patterns are not statistics</h3>
@@ -321,7 +321,6 @@ const FORM=[
  {s:"Where and when"},
  {id:"state",q:"State",t:"select",o:STATES.map(s=>s.n).sort()},
  {id:"zip",q:"ZIP code",t:"zip",h:"Optional. Only the first three digits are ever shown, as a general area on the map. Your full ZIP code stays private."},
- {id:"district",q:"School district",t:"text",h:"Optional. Districts may be named. Please don't name individual staff."},
  {id:"years",q:"About when did this happen?",t:"radio",o:["Before 2015","2015 to 2019","2020 to 2022","2023 or later","Still happening now"]},
  {id:"grade",q:"Your child's grade level at the time",t:"radio",o:["Preschool","Elementary","Middle school","High school","Transition (18 to 21)"]},
  {s:"Your child's plan"},
@@ -356,7 +355,7 @@ const formText=()=>FORM.map(f=>f.s?`\n== ${f.s.toUpperCase()} ==`:`\n${f.q} [${(
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)};
 /* Sends answers straight to the Google Form, which writes them to the PRIVATE sheet. Entry numbers come from the live form. */
 const FORM_POST="https://docs.google.com/forms/d/e/1FAIpQLScWHztU-YdIE6KPWIVgIz1Ll0tIT3Xvl2j2Xhb_VDAANMuJ4w/formResponse";
-const ENTRY={state:154214114,district:932186124,years:794397106,grade:1784254198,plan:411630239,moves:1112833627,filed:427165732,outcome:306883443,proc:1051833551,worse:1295644229,ret:273157619,story:1782160302,impact:1258124130,consent:210225045,email:856742819};
+const ENTRY={state:154214114,years:794397106,grade:1784254198,plan:411630239,moves:1112833627,filed:427165732,outcome:306883443,proc:1051833551,worse:1295644229,ret:273157619,story:1782160302,impact:1258124130,consent:210225045,email:856742819};
 const formEl=document.getElementById('form'),msgEl=document.getElementById('formmsg'),sendBtn=document.getElementById('sendbtn');
 formEl.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -366,7 +365,7 @@ formEl.addEventListener('submit',async e=>{
   if(consentN<need){msgEl.textContent='Please tick all four boxes under "Before you submit".';consentBox.scrollIntoView({behavior:'smooth',block:'center'});return}
   const zipv=String(fd.get('zip')||'').trim();if(zipv&&!/^\d{5}$/.test(zipv)){msgEl.textContent='Please enter a 5-digit ZIP code, or leave it blank.';document.getElementById('q-zip').focus();return}
   if(!String(fd.get('story')||'').trim()&&!fd.getAll('moves').length){msgEl.textContent='Please check at least one thing that happened, or tell us in your own words.';return}
-  const txt=[fd.get('story'),fd.get('impact'),fd.get('district')].map(v=>String(v||'')).join('\n');
+  const txt=[fd.get('story'),fd.get('impact')].map(v=>String(v||'')).join('\n');
   const hits=[...new Set([].concat(
     txt.match(/[\w.+-]+@[\w-]+\.[\w.]+/g)||[],
     txt.match(/\(?\d{3}\)?[ .-]?\d{3}[ .-]\d{4}/g)||[],
@@ -410,7 +409,7 @@ const parseCSV=t=>{const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;
 const FILED=FORM.find(f=>f.id==='filed').o.filter(o=>!o.startsWith('No,'));
 const toRecords=text=>{const rows=parseCSV(text);if(!rows.length)return[];const h=rows[0].map(x=>x.trim().toLowerCase());
   return rows.slice(1).map(r=>{const g=k=>(r[h.indexOf(k)]||'').trim();const procAns=g('proc');
-    return{st:g('state'),zip3:(g('zip3').match(/^\d{3}/)||[''])[0],district:g('district'),years:g('years'),plan:g('plan'),story:g('story'),
+    return{st:g('state'),zip3:(g('zip3').match(/^\d{3}/)||[''])[0],years:g('years'),plan:g('plan'),story:g('story'),
       moves:MOVES.filter(o=>g('moves').includes(o)),ret:RET.filter(o=>g('retaliation').includes(o)),
       filed:FILED.some(o=>g('filed').includes(o)),worse:g('worse')==='Got worse',
       procAsked:!!procAns&&!procAns.startsWith("Doesn't apply"),proc:procAns.startsWith('Only procedure')}}).filter(d=>d.st)};
@@ -445,7 +444,7 @@ document.getElementById('chips').addEventListener('click',e=>{const b=e.target.c
 
 /* Story cards */
 const sampleCards=[{st:"Washington",years:"2023 or later",plan:"IEP under IDEA",moves:[MOVES[0],MOVES[2],RET[0]]},{st:"Texas",years:"2020 to 2022",plan:"Section 504 plan",moves:[MOVES[15],MOVES[7]]},{st:"Ohio",years:"Still happening now",plan:"IEP under IDEA",moves:[MOVES[10],RET[3],RET[9]]}];
-const card=(c,sample)=>`<article class="card"><div class="meta">${[c.st,c.years,c.plan].filter(Boolean).map(esc).join(' · ')}</div><h3>${sample?'Sample District':esc(c.district||'District not named')}</h3><p style="margin:10px 0 0">${sample?"Example text. A parent's own words, reviewed and edited to remove names and identifying details, will appear here.":esc(c.story)}</p><div class="tags">${(c.moves||[]).slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></article>`;
+const card=(c,sample)=>`<article class="card"><div class="meta">${[c.st,c.years,c.plan].filter(Boolean).map(esc).join(' · ')}</div><h3>A parent in ${esc(c.st||'the U.S.')}</h3><p style="margin:10px 0 0">${sample?"Example text. A parent's own words, reviewed and edited to remove names and identifying details, will appear here.":esc(c.story)}</p><div class="tags">${(c.moves||[]).slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></article>`;
 
 /* Pattern charts */
 const bars=(id,list,key)=>{const rows=list.map(x=>[x,DATA.filter(d=>d[key].includes(x)).length/DATA.length]).sort((a,b)=>b[1]-a[1]);const mx=rows[0][1]||1;
