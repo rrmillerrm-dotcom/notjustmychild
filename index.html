@@ -168,6 +168,7 @@ nav .links a:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px so
 .res .kind{font-size:13px;font-weight:700;color:var(--coralink);margin-bottom:6px}
 [hidden]{display:none!important}
 .mapwrap{position:relative}
+.dobox rect{fill:none;stroke:#b9a5c4;stroke-dasharray:4 4}.dobox text{font:600 13px "Atkinson Hyperlegible",sans-serif;fill:#eadcf2}
 .emptybox{position:absolute;z-index:2;inset:12% 18%;background:var(--plum);border:1px solid #6d4a75;border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;color:#fff}
 .emptybox p{color:#eadcf2;margin:0 0 12px}
 .emptybox.static{position:static;background:var(--lil);border-color:var(--line);color:var(--ink);margin-top:12px}
@@ -258,7 +259,7 @@ footer a{color:#fff}
       <p>Write what happened and what you have in writing. "The district never sent Prior Written Notice after the March meeting" is stronger, and safer, than a description of someone's character.</p>
       <p>Describe actions, not people. Instead of naming or describing a teacher, principal, or case manager, say "the school" or "the district."</p>
       <p>We protect every submission and never publish your contact details or raw answers. Still, no website can promise a court would never order its records released, so leave out anything you would not want seen by the district.</p>
-      <p>We only ask for the first three digits of your ZIP code, and it's optional. It places you in a general area on the map. We never collect your full ZIP or your town.</p>
+      <p>We only ask for the first three digits of your ZIP code, and it's optional. It places you in a general area on the map. We never collect your full ZIP or your town. Families in DoDEA schools pick a region instead.</p>
       <p>When we edit, we only remove words. We never add to or change the meaning of what you wrote.</p>
       <p class="note" id="formalt" hidden>Prefer a separate page? <a id="formlink" href="#share">Open the same questions as a Google Form</a>.</p>
     </div>
@@ -342,7 +343,7 @@ footer a{color:#fff}
   <div class="band lil"><div class="wrap">
     <div class="pick">
       <div><h3>In your state</h3><p class="note" style="margin:6px 0 0">Every state has a parent center, a disability rights agency, and a special education complaint process run by the state education agency. Most also have a civil rights agency.</p></div>
-      <div class="q" style="padding:14px 16px"><label class="ql" for="statepick">Choose your state</label><select id="statepick"></select></div>
+      <div class="q" style="padding:14px 16px"><label class="ql" for="statepick">Choose your state, or DoDEA</label><select id="statepick"></select></div>
     </div>
     <div class="res" id="r-st"></div>
     <p class="note" style="margin-top:18px">Civil rights agencies differ a lot from state to state. Some take complaints about schools and public services, and some handle only jobs and housing. Read their intake page or call before you count on one, and keep in mind that the federal OCR deadline keeps running while you wait.</p>
@@ -439,7 +440,7 @@ footer a{color:#fff}
   <div class="band"><div class="wrap prose">
     <p>Stories on this site are personal accounts submitted by parents and caregivers. They describe each contributor's own experience and opinions. They are not findings of fact, have not been adjudicated, and do not represent the views of any organization listed on the Resources page.</p>
     <h3>How stories are handled</h3>
-    <p>Every submission is reviewed before publication. We remove names of children, families, and individual staff, along with any school, date, or detail that could identify a child. We do not name school districts, schools, or individual employees. The map shows only a state and a general area.</p>
+    <p>Every submission is reviewed before publication. We remove names of children, families, and individual staff, along with any school, date, or detail that could identify a child. We do not name school districts, schools, or individual employees. The map shows only a state and a general area, or for DoDEA schools, a region.</p>
     <h3>How we edit</h3>
     <p>We edit only by removing words: identifying details, names, and anything that describes an individual employee. We do not add to stories, combine them, or change what a contributor said.</p>
     <h3>Patterns are not statistics</h3>
@@ -477,10 +478,16 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const MOVES=["Evaluation delayed past legal timelines","Evaluation refused, or told to wait and see","No Prior Written Notice after a decision","Prior Written Notice too vague to understand the reason","IEP or 504 plan not implemented","Services or minutes cut without data","Placement changed without notice or a meeting","Informal removals or shortened school days","Discipline for disability-related behavior without a manifestation determination","Restraint or isolation","Educational records request (FERPA) delayed or denied","Public records request stonewalled","Independent Educational Evaluation (IEE) request ignored or delayed","Decisions made before the meeting","Parent input left out of the IEP or 504 plan","Told a 504 or IEP wasn't needed because grades were fine","Procedural safeguards notice not provided","Pushed toward online school, homeschool, or another district"];
 const RET=["Stonewalling: emails and calls ignored","Harsher discipline for my child","Exclusion from class, activities, or field trips","Communication restricted to one contact person","Meetings held without me or rescheduled around me","Services reduced after I advocated","I was banned from campus or volunteering","Report made to CPS or police about my family","Truancy threats","Letters from the district's attorney","Labeled a hostile or difficult parent in records","Staff told not to speak with me","Records changed or missing after I asked for them"];
 const TOLL=["My stress, anxiety, or depression","My sleep or physical health","My job, income, or finances","Strain on my marriage, partner, or family","Feeling isolated or alone","My child's anxiety, mood, or behavior","My child missed school or didn't want to go","We changed schools, moved, or started homeschooling"];
+/* DoDEA (Department of Defense schools, overseas and on U.S. bases): its own group, shown by region, never by ZIP */
+const DODEA="DoDEA school (overseas or on base)";
+const REGIONS=["Europe","Pacific (including Guam)","Americas (U.S. bases, Cuba, Puerto Rico)"];
+const isDo=d=>d.st===DODEA;
+const regShort=r=>REGIONS.find(o=>String(r||'').includes(o))?REGIONS.find(o=>String(r||'').includes(o)).split(' (')[0]:'';
 const YEARS=["Before 2015","2015 to 2019","2020 to 2022","2023 or later","Still happening now"];
 const FORM=[
  {s:"Where and when"},
- {id:"state",q:"State",t:"select",req:1,o:STATES.map(s=>s.n).sort()},
+ {id:"state",q:"State",t:"select",req:1,o:STATES.map(s=>s.n).sort().concat([DODEA]),h:"Military family in a DoDEA school, overseas or on a U.S. base? Choose the DoDEA option at the bottom of the list."},
+ {id:"region",q:"DoDEA region",t:"radio",dodea:1,h:"Optional.",o:REGIONS},
  {id:"zip",q:"First 3 digits of your ZIP code",t:"zip",h:"Optional. Just the first three digits, for example 992. We never ask for your full ZIP."},
  {id:"years",q:"About when did this happen?",t:"check",h:"Check every time period that applies. If it went on for years, check each one.",o:YEARS},
  {id:"grade",q:"Your child's grade level at the time",t:"check",h:"Check all that apply.",o:["Preschool","Elementary","Middle school","High school","Transition (18 to 21)"]},
@@ -507,17 +514,23 @@ const fq=(f,i)=>{
   const help=f.h?`<p class="help">${esc(f.h)}</p>`:'';
   if(f.t==='select')return `<div class="q${f.req?' req':''}"><label class="ql" for="q-${f.id}">${esc(f.q)}${f.req?' <span style="color:var(--coral)">*</span>':''}</label>${help}<select id="q-${f.id}" name="${f.id}"${f.req?' required aria-required="true"':''}><option value="">Choose one</option>${f.o.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`;
   if(f.t==='text')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<input type="${f.id==='email'?'email':'text'}" id="q-${f.id}" name="${f.id}"></div>`;
-  if(f.t==='zip')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<input type="text" id="q-${f.id}" name="${f.id}" inputmode="numeric" autocomplete="off" maxlength="3" pattern="[0-9]{3}" style="max-width:6em"></div>`;
+  if(f.t==='zip')return `<div class="q" id="box-${f.id}"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<input type="text" id="q-${f.id}" name="${f.id}" inputmode="numeric" autocomplete="off" maxlength="3" pattern="[0-9]{3}" style="max-width:6em"></div>`;
   if(f.t==='area')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<textarea id="q-${f.id}" name="${f.id}"${f.max?` maxlength="${f.max}" rows="6" aria-describedby="cnt-${f.id}"`:''}></textarea>${f.max?`<p class="note" id="cnt-${f.id}" aria-live="polite" style="margin:4px 0 0;text-align:right">0 of ${f.max.toLocaleString()} characters</p>`:''}</div>`;
   const ty=f.t==='check'?'checkbox':'radio';
-  return `<div class="q${f.id==='consent'?' req':''}" id="box-${f.id}"><fieldset><legend>${esc(f.q)}</legend>${help}<div class="opts">${f.o.map((o,j)=>`<label><input type="${ty}" name="${f.id}" id="q-${f.id}-${j}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div></fieldset></div>`;
+  return `<div class="q${f.id==='consent'?' req':''}" id="box-${f.id}"${f.dodea?' hidden':''}><fieldset><legend>${esc(f.q)}</legend>${help}<div class="opts">${f.o.map((o,j)=>`<label><input type="${ty}" name="${f.id}" id="q-${f.id}-${j}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div></fieldset></div>`;
 };
 document.getElementById('form').innerHTML=FORM.map(fq).join('')+'<div class="formend"><button class="btn" type="submit" id="sendbtn">Send my story</button><p class="formmsg" id="formmsg" role="status" aria-live="polite"></p></div>';
-const formText=()=>FORM.map(f=>f.s?`\n== ${f.s.toUpperCase()} ==`:`\n${f.q} [${({select:'Dropdown',text:'Short answer',area:'Paragraph',radio:'Multiple choice',check:'Checkboxes'})[f.t]}]${f.h?'\n  Help: '+f.h:''}${f.o&&f.t!=='select'?'\n'+f.o.map(o=>'  - '+o).join('\n'):''}${f.t==='select'?'\n  (All 50 states and DC)':''}`).join('\n').trim();
+/* DoDEA families pick a region instead of a ZIP */
+const syncDo=()=>{const on=document.getElementById('q-state').value===DODEA;
+  document.getElementById('box-region').hidden=!on;document.getElementById('box-zip').hidden=on;
+  if(on)document.getElementById('q-zip').value='';else document.querySelectorAll('input[name=region]').forEach(r=>r.checked=false)};
+document.getElementById('q-state').addEventListener('change',syncDo);
+const formText=()=>FORM.map(f=>f.s?`\n== ${f.s.toUpperCase()} ==`:`\n${f.q} [${({select:'Dropdown',text:'Short answer',area:'Paragraph',radio:'Multiple choice',check:'Checkboxes'})[f.t]}]${f.h?'\n  Help: '+f.h:''}${f.o&&f.t!=='select'?'\n'+f.o.map(o=>'  - '+o).join('\n'):''}${f.t==='select'?'\n  (All 50 states and DC, then '+DODEA+')':''}`).join('\n').trim();
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)};
 /* Sends answers straight to the Google Form, which writes them to the PRIVATE sheet. Entry numbers come from the live form. */
 const FORM_POST="https://docs.google.com/forms/d/e/1FAIpQLScWHztU-YdIE6KPWIVgIz1Ll0tIT3Xvl2j2Xhb_VDAANMuJ4w/formResponse";
-const ENTRY={state:154214114,years:794397106,grade:1784254198,plan:411630239,moves:1112833627,filed:427165732,outcome:306883443,proc:1051833551,worse:1295644229,ret:273157619,story:1782160302,toll:1995045053,zip:142085746,consent:210225045,email:856742819};
+const REGION_ENTRY=0; // DoDEA region: set to the Google Form entry id once that question exists (0 = not sent)
+const ENTRY={state:154214114,region:REGION_ENTRY,years:794397106,grade:1784254198,plan:411630239,moves:1112833627,filed:427165732,outcome:306883443,proc:1051833551,worse:1295644229,ret:273157619,story:1782160302,toll:1995045053,zip:142085746,consent:210225045,email:856742819};
 const formEl=document.getElementById('form'),msgEl=document.getElementById('formmsg'),sendBtn=document.getElementById('sendbtn');
 formEl.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -526,7 +539,7 @@ formEl.addEventListener('submit',async e=>{
   consentBox.classList.toggle('bad',consentN<need);
   if(consentN<need){msgEl.textContent='Please tick all four boxes under "Before you submit".';consentBox.scrollIntoView({behavior:'smooth',block:'center'});return}
   if(!String(fd.get('state')||'').trim()){msgEl.textContent='Please choose your state. It is the one question we need.';const se=document.getElementById('q-state');se.scrollIntoView({behavior:'smooth',block:'center'});se.focus();return}
-  const zipv=String(fd.get('zip')||'').trim();if(zipv&&!/^\d{3}$/.test(zipv)){msgEl.textContent='Please enter just the first 3 digits of your ZIP code, or leave it blank.';document.getElementById('q-zip').focus();return}
+  const zipv=fd.get('state')===DODEA?'':String(fd.get('zip')||'').trim();if(zipv&&!/^\d{3}$/.test(zipv)){msgEl.textContent='Please enter just the first 3 digits of your ZIP code, or leave it blank.';document.getElementById('q-zip').focus();return}
   if(!String(fd.get('story')||'').trim()&&!fd.getAll('moves').length){msgEl.textContent='Please check at least one thing that happened, or tell us in your own words.';return}
   const txt=String(fd.get('story')||'');
   const hits=[...new Set([].concat(
@@ -538,7 +551,8 @@ formEl.addEventListener('submit',async e=>{
     msgEl.innerHTML='Before you send: this looks like it may name a person or include contact details: <strong>'+hits.slice(0,6).map(esc).join(', ')+'</strong>. Please take those out. If you are sure it is fine, press Send again.';
     return}
   const body=new URLSearchParams();
-  for(const [k,v] of fd.entries()){if(ENTRY[k]&&String(v).trim())body.append('entry.'+ENTRY[k],v)}
+  const doFam=fd.get('state')===DODEA;
+  for(const [k,v] of fd.entries()){if(k==='zip'&&doFam)continue;if(k==='region'&&!doFam)continue;if(ENTRY[k]&&String(v).trim())body.append('entry.'+ENTRY[k],v)}
   body.append('pageHistory','0,1,2,3,4,5,6');
   sendBtn.disabled=true;msgEl.textContent='Sending...';
   try{
@@ -550,7 +564,7 @@ formEl.addEventListener('submit',async e=>{
   }
 });
 
-document.getElementById('again').addEventListener('click',()=>{formEl.reset();delete formEl.dataset.warned;sendBtn.disabled=false;msgEl.textContent='';document.querySelectorAll('.q.bad').forEach(q=>q.classList.remove('bad'));document.querySelectorAll('[id^=cnt-]').forEach(c=>{const t=document.getElementById('q-'+c.id.slice(4));if(t)c.textContent='0 of '+(+t.maxLength).toLocaleString()+' characters'});document.getElementById('thanks').hidden=true;formEl.hidden=false;formEl.scrollIntoView({behavior:'smooth',block:'start'});const f=formEl.querySelector('select,input');if(f)f.focus({preventScroll:true})});
+document.getElementById('again').addEventListener('click',()=>{formEl.reset();syncDo();delete formEl.dataset.warned;sendBtn.disabled=false;msgEl.textContent='';document.querySelectorAll('.q.bad').forEach(q=>q.classList.remove('bad'));document.querySelectorAll('[id^=cnt-]').forEach(c=>{const t=document.getElementById('q-'+c.id.slice(4));if(t)c.textContent='0 of '+(+t.maxLength).toLocaleString()+' characters'});document.getElementById('thanks').hidden=true;formEl.hidden=false;formEl.scrollIntoView({behavior:'smooth',block:'start'});const f=formEl.querySelector('select,input');if(f)f.focus({preventScroll:true})});
 /* Pass it on: share step shown after a story is sent */
 const SITE='https://notjustmychild.org/';
 const PASS_MSG="Parents of kids with disabilities are adding what happened at school to one map, anonymously, so none of us has to carry it alone. I just added our family. If this sounds familiar, yours belongs there too.\n\n"+SITE+"\n#NotJustMyChild";
@@ -575,13 +589,14 @@ const ZIP3={"005":[885,210,"NY"],"010":[884,176,"MA"],"011":[885,179,"MA"],"012"
 const SMALL_ZIP3=['036','059','063','102','203','556','692','790','821','823','830','831','878','879','884','890','893'];
 const AB={"Alabama":"AL","Alaska":"AK","Arizona":"AZ","Arkansas":"AR","California":"CA","Colorado":"CO","Connecticut":"CT","Delaware":"DE","District of Columbia":"DC","Florida":"FL","Georgia":"GA","Hawaii":"HI","Idaho":"ID","Illinois":"IL","Indiana":"IN","Iowa":"IA","Kansas":"KS","Kentucky":"KY","Louisiana":"LA","Maine":"ME","Maryland":"MD","Massachusetts":"MA","Michigan":"MI","Minnesota":"MN","Mississippi":"MS","Missouri":"MO","Montana":"MT","Nebraska":"NE","Nevada":"NV","New Hampshire":"NH","New Jersey":"NJ","New Mexico":"NM","New York":"NY","North Carolina":"NC","North Dakota":"ND","Ohio":"OH","Oklahoma":"OK","Oregon":"OR","Pennsylvania":"PA","Rhode Island":"RI","South Carolina":"SC","South Dakota":"SD","Tennessee":"TN","Texas":"TX","Utah":"UT","Vermont":"VT","Virginia":"VA","Washington":"WA","West Virginia":"WV","Wisconsin":"WI","Wyoming":"WY"};
 /* Where a story sits on the map: its ZIP3 area when known, valid, in the same state, and not too small; otherwise the state center. */
-const placeOf=d=>{const z=ZIP3[d.zip3];const s=STATES.find(x=>x.n===d.st);if(z&&AB[d.st]===z[2]&&!SMALL_ZIP3.includes(d.zip3))return{k:d.zip3,x:z[0],y:z[1],label:d.st+", ZIP "+d.zip3+"xx area"};return s?{k:d.st,x:s.c[0],y:s.c[1],label:d.st}:null};
+const DO_XY=[912,548];
+const placeOf=d=>{if(isDo(d))return{k:'dodea',x:DO_XY[0],y:DO_XY[1],label:'DoDEA schools',dodea:1};const z=ZIP3[d.zip3];const s=STATES.find(x=>x.n===d.st);if(z&&AB[d.st]===z[2]&&!SMALL_ZIP3.includes(d.zip3))return{k:d.zip3,x:z[0],y:z[1],label:d.st+", ZIP "+d.zip3+"xx area"};return s?{k:d.st,x:s.c[0],y:s.c[1],label:d.st}:null};
 /* Sample data, seeded so it is the same on every load. Used only when SHOW_SAMPLE_DATA is true. */
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const W={Washington:14,California:12,Texas:10,"New York":8,Florida:8,Illinois:6,Pennsylvania:6,Ohio:5,Michigan:5,Georgia:5,"North Carolina":5,Virginia:5,Arizona:4,Colorado:4,Oregon:5,Idaho:3,Massachusetts:4,"New Jersey":4,Minnesota:3,Tennessee:3,Missouri:3,Indiana:3,Wisconsin:3,Maryland:3,Utah:2,Nevada:2,Kentucky:2,Alabama:2,Louisiana:2,Oklahoma:2,Montana:1,"New Mexico":2,Iowa:1,Kansas:1,Connecticut:2,"South Carolina":2,Alaska:1,Maine:1,Nebraska:1,Arkansas:1,Mississippi:1};
 const pool=Object.entries(W).flatMap(([k,v])=>Array(v).fill(k));
 const pick=(arr,p)=>arr.filter((_,i)=>rnd()<p*(1-i/(arr.length*1.6)));
-const makeSample=()=>Array.from({length:212},()=>{const filed=rnd()<.62;const lost=filed&&rnd()<.58;const st=pool[Math.floor(rnd()*pool.length)];const zs=Object.keys(ZIP3).filter(k=>ZIP3[k][2]===AB[st]&&!SMALL_ZIP3.includes(k));return{st,zip3:rnd()<.8&&zs.length?zs[Math.floor(rnd()*zs.length)]:'',moves:pick(MOVES,.62),ret:pick(RET,.5),toll:pick(TOLL,.55),filed,worse:filed&&rnd()<.64,procAsked:lost,proc:lost&&rnd()<.71,story:'',district:'',years:'',plan:''}});
+const makeSample=()=>Array.from({length:212},()=>{const filed=rnd()<.62;const lost=filed&&rnd()<.58;const st=pool[Math.floor(rnd()*pool.length)];const zs=Object.keys(ZIP3).filter(k=>ZIP3[k][2]===AB[st]&&!SMALL_ZIP3.includes(k));return{st,zip3:rnd()<.8&&zs.length?zs[Math.floor(rnd()*zs.length)]:'',moves:pick(MOVES,.62),ret:pick(RET,.5),toll:pick(TOLL,.55),filed,worse:filed&&rnd()<.64,procAsked:lost,proc:lost&&rnd()<.71,story:'',district:'',years:'',plan:''}}).concat(Array.from({length:7},(_,i)=>({st:DODEA,region:REGIONS[i%3],zip3:'',moves:pick(MOVES,.6),ret:pick(RET,.5),toll:pick(TOLL,.5),filed:i%2===0,worse:i%3===0,procAsked:false,proc:false,story:'',district:'',years:'',plan:''})));
 
 /* Reading the public sheet's CSV. Checkbox answers arrive as one cell, so options are matched by their full text. */
 const parseCSV=t=>{const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
@@ -591,7 +606,7 @@ const parseCSV=t=>{const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;
 const FILED=FORM.find(f=>f.id==='filed').o.filter(o=>!o.startsWith('No,'));
 const toRecords=text=>{const rows=parseCSV(text);if(!rows.length)return[];const h=rows[0].map(x=>x.trim().toLowerCase());
   return rows.slice(1).map(r=>{const g=k=>(r[h.indexOf(k)]||'').trim();const procAns=g('proc');
-    return{st:g('state'),zip3:(g('zip3').match(/^\d{3}/)||[''])[0],years:g('years'),plan:g('plan'),story:g('story'),
+    return{st:g('state'),region:g('region'),zip3:(g('zip3').match(/^\d{3}/)||[''])[0],years:g('years'),plan:g('plan'),story:g('story'),
       moves:MOVES.filter(o=>g('moves').includes(o)),ret:RET.filter(o=>g('retaliation').includes(o)),toll:TOLL.filter(o=>g('toll').includes(o)),
       filed:FILED.some(o=>g('filed').includes(o)),worse:g('worse')==='Got worse',
       procAsked:!!procAns&&!procAns.startsWith("Doesn't apply"),proc:procAns.startsWith('Only procedure')}}).filter(d=>d.st)};
@@ -605,18 +620,21 @@ document.getElementById('chips').innerHTML=CH.map((c,i)=>`<button class="chip" t
 const draw=()=>{
   const shapes=STATES.map(s=>`<path class="st${byState[s.n]?' hot':''}" d="${s.d}"><title>${esc(s.n)}</title></path>`).join('');
   const dots=Object.entries(byPlace).sort((a,b)=>b[1].list.length-a[1].list.length).map(([k,p])=>{const m=p.list.filter(match).length,r=m?3.5+Math.sqrt(m)*3.2:3;return `<circle class="dot${m?'':' dim'}" data-n="${esc(k)}" cx="${p.x}" cy="${p.y}" r="${r.toFixed(1)}" tabindex="0"></circle>`}).join('');
-  svg.innerHTML=shapes+dots;
+  const doBox=`<g class="dobox" aria-hidden="true"><rect x="${DO_XY[0]-58}" y="${DO_XY[1]-34}" width="116" height="80" rx="10"></rect><text x="${DO_XY[0]}" y="${DO_XY[1]+36}" text-anchor="middle">DoDEA schools</text></g>`;
+  svg.innerHTML=shapes+doBox+dots;
   const m=DATA.filter(match).length;
   document.getElementById('f1').firstChild.nodeValue=DATA.length;
   document.getElementById('f1').lastChild.textContent=DATA.length===1?'story shared':'stories shared';
-  document.getElementById('f2').firstChild.nodeValue=Object.keys(byState).length;
-  document.getElementById('f2').lastChild.textContent=Object.keys(byState).length===1?'state':'states';
+  const nSt=Object.keys(byState).filter(k=>k!==DODEA).length,hasDo=!!byState[DODEA];
+  document.getElementById('f2').firstChild.nodeValue=nSt;
+  document.getElementById('f2').lastChild.textContent=(nSt===1?'state':'states')+(hasDo?' + DoDEA':'');
   document.getElementById('f3').firstChild.nodeValue=(DATA.length?Math.round(m/DATA.length*100):0)+'%';
   document.getElementById('f3l').textContent=filter?'match this pattern':'shown on the map';
 };
 const showTip=(el)=>{const p=byPlace[el.dataset.n],n=p.label,all=p.list,m=all.filter(match).length;const r=mapEl.getBoundingClientRect(),b=el.getBoundingClientRect();
   const top=MOVES.map(x=>[x,all.filter(d=>d.moves.includes(x)).length]).sort((a,b)=>b[1]-a[1])[0];
-  tip.innerHTML=`<strong>${esc(n)}</strong><br>${all.length} ${MODE==='sample'?'sample ':''}${all.length===1?'story':'stories'}${filter?`, ${m} match`:''}${top[1]?`<br><span style="color:#5d4f61">Most reported: ${esc(top[0].toLowerCase())}</span>`:''}`;
+  const regs=p.dodea?REGIONS.map(r=>[r.split(' (')[0],all.filter(d=>String(d.region||'').includes(r)).length]).filter(x=>x[1]).map(x=>x[0]+' '+x[1]).join(', '):'';
+  tip.innerHTML=`<strong>${esc(n)}</strong><br>${all.length} ${MODE==='sample'?'sample ':''}${all.length===1?'story':'stories'}${filter?`, ${m} match`:''}${regs?`<br>${esc(regs)}`:''}${top[1]?`<br><span style="color:#5d4f61">Most reported: ${esc(top[0].toLowerCase())}</span>`:''}`;
   tip.style.display='block';let x=b.left-r.left+b.width/2-110;x=Math.max(0,Math.min(x,r.width-220));tip.style.left=x+'px';tip.style.top=Math.max(0,b.top-r.top-tip.offsetHeight-8)+'px'};
 svg.addEventListener('pointerover',e=>{if(e.target.classList.contains('dot'))showTip(e.target)});
 svg.addEventListener('focusin',e=>{if(e.target.classList.contains('dot'))showTip(e.target)});
@@ -631,7 +649,7 @@ const sampleCards=[{st:"Washington",years:"2023 or later",plan:"IEP under IDEA",
 /* Years: checkbox answers arrive as one cell. Show a span, e.g. "2015 to now". */
 const YS=['Before 2015','2015','2020','2023'],YE=['2014','2019','2022','2023 or later','now'];
 const yrs=v=>{const i=YEARS.map((o,k)=>String(v||'').includes(o)?k:-1).filter(k=>k>=0);if(!i.length)return '';if(i.length===1)return YEARS[i[0]];const a=i[0],b=i[i.length-1];return (a===4?'now':YS[a])+' to '+YE[b]};
-const card=(c,sample)=>`<article class="card"><div class="meta">${[c.st,yrs(c.years),c.plan].filter(Boolean).map(esc).join(' · ')}</div><h3>A parent in ${esc(c.st||'the U.S.')}</h3><p class="story${!sample&&String(c.story||'').length>320?' long':''}" style="margin:10px 0 0">${sample?"Example text. A parent's own words, reviewed and edited to remove names and identifying details, will appear here.":esc(c.story)}</p>${!sample&&String(c.story||'').length>320?'<button type="button" class="more" aria-expanded="false">Read more</button>':''}<div class="tags">${(c.moves||[]).slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></article>`;
+const card=(c,sample)=>`<article class="card"><div class="meta">${[isDo(c)?['DoDEA',regShort(c.region)].filter(Boolean).join(' '):c.st,yrs(c.years),c.plan].filter(Boolean).map(esc).join(' · ')}</div><h3>${isDo(c)?'A parent in a DoDEA school':'A parent in '+esc(c.st||'the U.S.')}</h3><p class="story${!sample&&String(c.story||'').length>320?' long':''}" style="margin:10px 0 0">${sample?"Example text. A parent's own words, reviewed and edited to remove names and identifying details, will appear here.":esc(c.story)}</p>${!sample&&String(c.story||'').length>320?'<button type="button" class="more" aria-expanded="false">Read more</button>':''}<div class="tags">${(c.moves||[]).slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></article>`;
 
 /* Pattern charts */
 const bars=(id,list,key)=>{const rows=list.map(x=>[x,DATA.filter(d=>d[key].includes(x)).length/DATA.length]).sort((a,b)=>b[1]-a[1]);const mx=rows[0][1]||1;
@@ -729,10 +747,16 @@ const ST=[
 ["West Virginia","","Disability Rights of West Virginia","https://www.drofwv.org/","https://wvde.us/academics/special-education/accountability-compliance/dispute-resolution","West Virginia Human Rights Commission","https://oig.wv.gov/human-rights-commission"],
 ["Wisconsin","","Disability Rights Wisconsin","https://www.disabilityrightswi.org/","http://dpi.wi.gov/sped/dispute-resolution/complain","Equal Rights Division","https://dwd.wisconsin.gov/er/"],
 ["Wyoming","","Wyoming Protection and Advocacy System","https://www.wypanda.com/","https://edu.wyoming.gov/parents/special-education/dispute-resolution/",""," "]];
+const DO_LABEL='DoDEA schools (military families)';
 const slug=n=>n.toLowerCase().replace(/[^a-z]+/g,'-');
 const host=u=>u.replace(/^https?:\/\/(www\.)?/,'').split(/[\/#?]/)[0];
 const sc=(kind,name,u,d)=>`<div class="card"><div class="kind">${esc(kind)}</div><h3>${esc(name)}</h3><p>${esc(d)}</p><a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a></div>`;
-const showState=n=>{const s=ST.find(x=>x[0]===n);if(!s)return;const [nm,pti,pa,pau,sea,cr,cru]=s;
+const DO_RES=[sc('Parent rights','DoDEA special education for parents','https://www.dodea.edu/education/student-services/special-education/information-parents','DoDEA follows IDEA. Your procedural safeguards, in 10 languages, and the due process form are here.'),
+ sc('Due process and mediation','Defense Office of Hearings and Appeals (DOHA)','https://doha.ogc.osd.mil/Special-Education-Program/','Where DoDEA families request a due process hearing. Mediation can be requested at any time.'),
+ sc('Informal help','DoDEA Ombuds and Resolution Services','https://www.dodea.edu/offices/ombuds-resolution-services','Confidential help working through a concern with a school, including mediation.'),
+ sc('Discrimination and retaliation','DoDEA Civil Rights Program','https://www.dodea.edu/offices/civil-rights-program','Takes written reports of disability discrimination or retaliation, generally within 180 days. Disputes over IEP or 504 services go through the steps above.'),
+ sc('Parent training','STOMP (Specialized Training of Military Parents)','https://wapave.org/?p=6059','A free parent center project for military families, in the U.S. and overseas.')];
+const showState=n=>{if(n===DO_LABEL){document.getElementById('r-st').innerHTML=DO_RES.join('');try{localStorage.setItem('njmc-state',n)}catch(e){}return}const s=ST.find(x=>x[0]===n);if(!s)return;const [nm,pti,pa,pau,sea,cr,cru]=s;
   const out=[sc('Parent center',pti||`Parent centers in ${nm}`,nm==='Washington'?'https://wapave.org/':PCH+slug(nm)+'/',pti?'Free help understanding evaluations, IEPs, 504 plans, and your rights.':'This state has more than one center. The directory shows which one serves your area.'),
    sc('Disability rights agency',pa,pau,'Can investigate abuse and neglect, give legal advice, and sometimes represent families in education cases.'),
    sc('State special education complaint',`${nm} education agency`,sea,'Where to file a state complaint when a district breaks IDEA rules. Deadlines are usually one year from the violation.')];
@@ -740,9 +764,9 @@ const showState=n=>{const s=ST.find(x=>x[0]===n);if(!s)return;const [nm,pti,pa,p
   document.getElementById('r-st').innerHTML=out.join('');
   try{localStorage.setItem('njmc-state',nm)}catch(e){}};
 const sp=document.getElementById('statepick');
-sp.innerHTML=ST.map(s=>`<option>${esc(s[0])}</option>`).join('');
+sp.innerHTML=ST.map(s=>`<option>${esc(s[0])}</option>`).join('')+`<option>${esc(DO_LABEL)}</option>`;
 let saved='Washington';try{saved=localStorage.getItem('njmc-state')||saved}catch(e){}
-sp.value=saved;showState(sp.value);
+sp.value=saved;if(!sp.value)sp.value='Washington';showState(sp.value);
 sp.addEventListener('change',()=>showState(sp.value));
 const rc=([n,u,d])=>`<div class="card"><h3>${esc(n)}</h3><p>${esc(d)}</p><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))}</a></div>`;
 document.getElementById('r-nat').innerHTML=NAT.map(rc).join('');
