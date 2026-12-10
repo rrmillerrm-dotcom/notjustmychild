@@ -268,7 +268,8 @@ footer a{color:#fff}
         <h3>Thank you. Your story is in.</h3>
         <p>We read every story before anything is published, and we take out names and details that could identify your family. You are not alone in this.</p>
         <p>Writing it down can stir things up. If it did, <a href="#care">here are some ways to take care of yourself</a>.</p>
-        <p><a class="btn" href="#patterns">See the patterns</a> <a class="btn ghost" href="#resources">Find help in your state</a></p>
+        <p>If more happens later, come back and add it anytime. Each time you share counts.</p>
+        <p><button class="btn" type="button" id="again">Share something else</button> <a class="btn ghost" href="#patterns">See the patterns</a> <a class="btn ghost" href="#resources">Find help in your state</a></p>
         <div class="passon" id="passon">
           <h4>Know another parent who's been through this?</h4>
           <p style="margin:0">Most of us thought we were the only one. Sending this to one parent can change that. Edit the message however you like.</p>
@@ -549,6 +550,7 @@ formEl.addEventListener('submit',async e=>{
   }
 });
 
+document.getElementById('again').addEventListener('click',()=>{formEl.reset();delete formEl.dataset.warned;sendBtn.disabled=false;msgEl.textContent='';document.querySelectorAll('.q.bad').forEach(q=>q.classList.remove('bad'));document.querySelectorAll('[id^=cnt-]').forEach(c=>{const t=document.getElementById('q-'+c.id.slice(4));if(t)c.textContent='0 of '+(+t.maxLength).toLocaleString()+' characters'});document.getElementById('thanks').hidden=true;formEl.hidden=false;formEl.scrollIntoView({behavior:'smooth',block:'start'});const f=formEl.querySelector('select,input');if(f)f.focus({preventScroll:true})});
 /* Pass it on: share step shown after a story is sent */
 const SITE='https://notjustmychild.org/';
 const PASS_MSG="Parents of kids with disabilities are adding what happened at school to one map, anonymously, so none of us has to carry it alone. I just added our family. If this sounds familiar, yours belongs there too.\n\n"+SITE+"\n#NotJustMyChild";
