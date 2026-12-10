@@ -142,6 +142,13 @@ nav .links a:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px so
 .thanks{border-radius:18px;padding:28px;background:var(--lil);color:#34193a}
 .thanks h3{font:600 28px Fraunces,Georgia,serif;margin:0 0 10px}
 .thanks .btn{margin:6px 8px 0 0}
+.passon{margin-top:26px;padding-top:22px;border-top:2px solid #34193a}
+.passon h4{font:600 22px Fraunces,Georgia,serif;margin:0 0 6px}
+.passon textarea{width:100%;min-height:118px;font:16px/1.45 inherit;font-family:inherit;padding:12px;border:1px solid var(--soft);border-radius:10px;background:var(--bg);color:var(--ink);margin:8px 0 4px}
+.passon .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.passon .row .btn{margin:0;min-height:44px;padding:10px 18px;font-size:15px}
+.passon .pic{display:flex;gap:14px;align-items:center;margin-top:16px;font-size:15px}
+.passon .pic img{width:140px;height:auto;border-radius:8px;border:1px solid var(--line);flex:none}
 .bars{display:grid;gap:10px;margin-top:18px}
 .bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:15px}
 .bar .tr{background:var(--lil);border-radius:6px;height:22px;overflow:hidden}
@@ -260,6 +267,21 @@ footer a{color:#fff}
         <p>We read every story before anything is published, and we take out names and details that could identify your family. You are not alone in this.</p>
         <p>Writing it down can stir things up. If it did, <a href="#care">here are some ways to take care of yourself</a>.</p>
         <p><a class="btn" href="#patterns">See the patterns</a> <a class="btn ghost" href="#resources">Find help in your state</a></p>
+        <div class="passon" id="passon">
+          <h4>Know another parent who's been through this?</h4>
+          <p style="margin:0">Most of us thought we were the only one. Sending this to one parent can change that. Edit the message however you like.</p>
+          <label class="ql" for="passmsg" style="position:absolute;left:-9999px">Message to send</label>
+          <textarea id="passmsg"></textarea>
+          <div class="row">
+            <button class="btn" type="button" id="pass-native" hidden>Share</button>
+            <button class="btn" type="button" id="pass-copy">Copy message</button>
+            <a class="btn ghost" id="pass-sms" href="#">Text it</a>
+            <a class="btn ghost" id="pass-mail" href="#">Email it</a>
+            <a class="btn ghost" id="pass-fb" href="#" target="_blank" rel="noopener">Facebook</a>
+            <button class="btn ghost" type="button" id="pass-link">Copy link</button>
+          </div>
+          <div class="pic"><img src="og-image.png" alt="#NotJustMyChild share picture" width="140" height="74"><span>Want a picture to post with it? <a href="og-image.png" download="notjustmychild.png">Save this image</a>.</span></div>
+        </div>
       </div>
     </div>
   </div></div>
@@ -522,6 +544,24 @@ formEl.addEventListener('submit',async e=>{
     msgEl.innerHTML='Your story did not send. Your answers are still here, so please try again'+(FORM_URL?', or use <a href="'+FORM_URL+'" target="_blank" rel="noopener">the Google Form version</a>':'')+'.';
   }
 });
+
+/* Pass it on: share step shown after a story is sent */
+const SITE='https://notjustmychild.org/';
+const PASS_MSG="Parents of kids with disabilities are adding what happened at school to one map, anonymously, so none of us has to carry it alone. I just added our family. If this sounds familiar, yours belongs there too.\n\n"+SITE+"\n#NotJustMyChild";
+const passEl=document.getElementById('passmsg');passEl.value=PASS_MSG;
+const passText=()=>passEl.value.trim()||PASS_MSG;
+const copyText=async(t,ok)=>{try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){passEl.focus();passEl.select();toast('Press and hold to copy')}};
+document.getElementById('pass-copy').addEventListener('click',()=>copyText(passText(),'Message copied'));
+document.getElementById('pass-link').addEventListener('click',()=>copyText(SITE,'Link copied'));
+const setPassLinks=()=>{const t=passText();
+  document.getElementById('pass-sms').href='sms:?&body='+encodeURIComponent(t);
+  document.getElementById('pass-mail').href='mailto:?subject='+encodeURIComponent("You're not the only one")+'&body='+encodeURIComponent(t);
+  document.getElementById('pass-fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(SITE)};
+setPassLinks();passEl.addEventListener('input',setPassLinks);
+if(navigator.share){const nb=document.getElementById('pass-native');nb.hidden=false;
+  nb.addEventListener('click',async()=>{const data={title:'#NotJustMyChild',text:passText()};
+    try{const r=await fetch('og-image.png');const f=new File([await r.blob()],'notjustmychild.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))data.files=[f]}catch(e){}
+    try{await navigator.share(data)}catch(e){if(data.files&&e.name!=="AbortError"){delete data.files;try{await navigator.share(data)}catch(e2){}}}})}
 
 /* ZIP3 areas: map position of each 3-digit ZIP prefix, from GeoNames (CC BY 4.0) postal centroids, projected to match the map.
    ZIP3 areas with very small populations are never shown; those stories appear at the state level. */
