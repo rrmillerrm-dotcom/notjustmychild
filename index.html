@@ -479,7 +479,7 @@ const TOLL=["My stress, anxiety, or depression","My sleep or physical health","M
 const YEARS=["Before 2015","2015 to 2019","2020 to 2022","2023 or later","Still happening now"];
 const FORM=[
  {s:"Where and when"},
- {id:"state",q:"State",t:"select",o:STATES.map(s=>s.n).sort()},
+ {id:"state",q:"State",t:"select",req:1,o:STATES.map(s=>s.n).sort()},
  {id:"zip",q:"First 3 digits of your ZIP code",t:"zip",h:"Optional. Just the first three digits, for example 992. We never ask for your full ZIP."},
  {id:"years",q:"About when did this happen?",t:"check",h:"Check every time period that applies. If it went on for years, check each one.",o:YEARS},
  {id:"grade",q:"Your child's grade level at the time",t:"check",h:"Check all that apply.",o:["Preschool","Elementary","Middle school","High school","Transition (18 to 21)"]},
@@ -504,7 +504,7 @@ const FORM=[
 const fq=(f,i)=>{
   if(f.s)return `<div class="sec">${esc(f.s)}</div>`+(f.s==='Retaliation'?'<p class="help" style="margin:-8px 0 0">Not sure if something counts? See <a href="#resources" data-jump="retaliation">What counts as retaliation</a> on the Resources page. If this is wearing on you or your child, see <a href="#care">Taking care of you</a>.</p>':'');
   const help=f.h?`<p class="help">${esc(f.h)}</p>`:'';
-  if(f.t==='select')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<select id="q-${f.id}" name="${f.id}"><option value="">Choose one</option>${f.o.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`;
+  if(f.t==='select')return `<div class="q${f.req?' req':''}"><label class="ql" for="q-${f.id}">${esc(f.q)}${f.req?' <span style="color:var(--coral)">*</span>':''}</label>${help}<select id="q-${f.id}" name="${f.id}"${f.req?' required aria-required="true"':''}><option value="">Choose one</option>${f.o.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`;
   if(f.t==='text')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<input type="${f.id==='email'?'email':'text'}" id="q-${f.id}" name="${f.id}"></div>`;
   if(f.t==='zip')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<input type="text" id="q-${f.id}" name="${f.id}" inputmode="numeric" autocomplete="off" maxlength="3" pattern="[0-9]{3}" style="max-width:6em"></div>`;
   if(f.t==='area')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<textarea id="q-${f.id}" name="${f.id}"${f.max?` maxlength="${f.max}" rows="6" aria-describedby="cnt-${f.id}"`:''}></textarea>${f.max?`<p class="note" id="cnt-${f.id}" aria-live="polite" style="margin:4px 0 0;text-align:right">0 of ${f.max.toLocaleString()} characters</p>`:''}</div>`;
@@ -524,6 +524,7 @@ formEl.addEventListener('submit',async e=>{
   const consentN=fd.getAll('consent').length,need=FORM.find(f=>f.id==='consent').o.length;
   consentBox.classList.toggle('bad',consentN<need);
   if(consentN<need){msgEl.textContent='Please tick all four boxes under "Before you submit".';consentBox.scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(!String(fd.get('state')||'').trim()){msgEl.textContent='Please choose your state. It is the one question we need.';const se=document.getElementById('q-state');se.scrollIntoView({behavior:'smooth',block:'center'});se.focus();return}
   const zipv=String(fd.get('zip')||'').trim();if(zipv&&!/^\d{3}$/.test(zipv)){msgEl.textContent='Please enter just the first 3 digits of your ZIP code, or leave it blank.';document.getElementById('q-zip').focus();return}
   if(!String(fd.get('story')||'').trim()&&!fd.getAll('moves').length){msgEl.textContent='Please check at least one thing that happened, or tell us in your own words.';return}
   const txt=String(fd.get('story')||'');
