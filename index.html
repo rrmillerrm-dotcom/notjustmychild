@@ -112,6 +112,8 @@ nav .links a:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px so
 .lil{background:var(--lil)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:24px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card .story{white-space:pre-line;overflow-wrap:anywhere}.card .story.long{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}.card .story.open{display:block}
+.card .more{background:none;border:0;padding:8px 0;min-height:44px;font:inherit;font-size:16px;color:inherit;text-decoration:underline;cursor:pointer}
 .meta{font-size:14px;color:var(--soft);margin-bottom:8px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tag{font-size:13px;background:var(--lil);border-radius:99px;padding:3px 10px}
@@ -494,7 +496,7 @@ const FORM=[
  {s:"How it affected your family"},
  {id:"toll",q:"Check any that apply",t:"check",o:TOLL.concat(["None of these"])},
  {s:"In a sentence or two"},
- {id:"story",q:"What do you want other parents to know?",t:"area",max:300,h:"Optional, 300 characters at most. This may appear on the site as a short quote. Leave out names of your child, school, and staff."},
+ {id:"story",q:"What do you want other parents to know?",t:"area",max:1000,h:"Optional, up to 1,000 characters (about a short paragraph or two). This may appear on the site. Leave out names of your child, school, and staff."},
  {s:"Permission"},
  {id:"consent",q:"Before you submit",t:"check",o:["I agree that a reviewed, anonymized version of my story may be published","I understand identifying details will be removed and my story may be shortened","This is true to the best of my knowledge","I am the parent or caregiver of the child described"]}
 ];
@@ -504,7 +506,7 @@ const fq=(f,i)=>{
   if(f.t==='select')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<select id="q-${f.id}" name="${f.id}"><option value="">Choose one</option>${f.o.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`;
   if(f.t==='text')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<input type="${f.id==='email'?'email':'text'}" id="q-${f.id}" name="${f.id}"></div>`;
   if(f.t==='zip')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<input type="text" id="q-${f.id}" name="${f.id}" inputmode="numeric" autocomplete="off" maxlength="3" pattern="[0-9]{3}" style="max-width:6em"></div>`;
-  if(f.t==='area')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<textarea id="q-${f.id}" name="${f.id}"${f.max?` maxlength="${f.max}" rows="3"`:''}></textarea></div>`;
+  if(f.t==='area')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<textarea id="q-${f.id}" name="${f.id}"${f.max?` maxlength="${f.max}" rows="6" aria-describedby="cnt-${f.id}"`:''}></textarea>${f.max?`<p class="note" id="cnt-${f.id}" aria-live="polite" style="margin:4px 0 0;text-align:right">0 of ${f.max.toLocaleString()} characters</p>`:''}</div>`;
   const ty=f.t==='check'?'checkbox':'radio';
   return `<div class="q${f.id==='consent'?' req':''}" id="box-${f.id}"><fieldset><legend>${esc(f.q)}</legend>${help}<div class="opts">${f.o.map((o,j)=>`<label><input type="${ty}" name="${f.id}" id="q-${f.id}-${j}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div></fieldset></div>`;
 };
@@ -616,11 +618,13 @@ svg.addEventListener('pointerover',e=>{if(e.target.classList.contains('dot'))sho
 svg.addEventListener('focusin',e=>{if(e.target.classList.contains('dot'))showTip(e.target)});
 svg.addEventListener('pointerout',()=>tip.style.display='none');
 svg.addEventListener('focusout',()=>tip.style.display='none');
+document.getElementById('cards').addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const p=b.previousElementSibling;const o=p.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':'Read more'});
+document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches('textarea[maxlength]'))return;const c=document.getElementById('cnt-'+t.name);if(c)c.textContent=t.value.length.toLocaleString()+' of '+(+t.maxLength).toLocaleString()+' characters'});
 document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filter=CH[+b.dataset.i][1];document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
 
 /* Story cards */
 const sampleCards=[{st:"Washington",years:"2023 or later",plan:"IEP under IDEA",moves:[MOVES[0],MOVES[2],RET[0]]},{st:"Texas",years:"2020 to 2022",plan:"Section 504 plan",moves:[MOVES[15],MOVES[7]]},{st:"Ohio",years:"Still happening now",plan:"IEP under IDEA",moves:[MOVES[10],RET[3],RET[9]]}];
-const card=(c,sample)=>`<article class="card"><div class="meta">${[c.st,c.years,c.plan].filter(Boolean).map(esc).join(' · ')}</div><h3>A parent in ${esc(c.st||'the U.S.')}</h3><p style="margin:10px 0 0">${sample?"Example text. A parent's own words, reviewed and edited to remove names and identifying details, will appear here.":esc(c.story)}</p><div class="tags">${(c.moves||[]).slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></article>`;
+const card=(c,sample)=>`<article class="card"><div class="meta">${[c.st,c.years,c.plan].filter(Boolean).map(esc).join(' · ')}</div><h3>A parent in ${esc(c.st||'the U.S.')}</h3><p class="story${!sample&&String(c.story||'').length>320?' long':''}" style="margin:10px 0 0">${sample?"Example text. A parent's own words, reviewed and edited to remove names and identifying details, will appear here.":esc(c.story)}</p>${!sample&&String(c.story||'').length>320?'<button type="button" class="more" aria-expanded="false">Read more</button>':''}<div class="tags">${(c.moves||[]).slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></article>`;
 
 /* Pattern charts */
 const bars=(id,list,key)=>{const rows=list.map(x=>[x,DATA.filter(d=>d[key].includes(x)).length/DATA.length]).sort((a,b)=>b[1]-a[1]);const mx=rows[0][1]||1;
