@@ -185,6 +185,10 @@ footer a{color:#fff}
 @media(max-width:600px){.rail{gap:10px}.fig{font-size:34px}.fig small{font-size:13px}.bar{grid-template-columns:minmax(0,1fr) 3em;row-gap:4px}.bar .lb{grid-column:1/-1}nav .links a{padding:8px 9px;font-size:14px}.chip{font-size:14px;padding:7px 12px}}
 @media(max-width:600px){.emptybox{position:relative;inset:auto;margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){.dot{transition:none}}
+.quoteband{background:var(--plum);color:#fff;padding-top:36px;padding-bottom:36px}
+.rq{margin:0;min-height:7.5em}.rq blockquote{margin:0;font:600 clamp(20px,2.4vw,27px)/1.4 Fraunces,Georgia,serif;transition:opacity .4s}
+.rq figcaption{color:#eadcf2;margin-top:10px;font-size:15px}.rqctl{display:flex;gap:8px;align-items:center;margin-top:14px}
+@media(prefers-reduced-motion:reduce){.rq blockquote{transition:none}}
 </style>
 </head>
 <body>
@@ -216,6 +220,11 @@ footer a{color:#fff}
       <p id="samp-map" style="margin:18px 0 0"><span class="sample">Sample data</span> <span style="color:#eadcf2;font-size:14px">Dots are placeholders for layout only. The live map will read from the reviewed public sheet.</span></p>
     </div>
   </div>
+
+  <div class="band quoteband" id="quote-band" hidden><div class="wrap">
+    <figure class="rq" aria-live="off"><blockquote id="rq-text"></blockquote><figcaption id="rq-who"></figcaption></figure>
+    <div class="rqctl"><button type="button" class="chip" id="rq-prev" aria-label="Previous quote">&larr;</button><button type="button" class="chip" id="rq-pause" aria-pressed="false">Pause</button><button type="button" class="chip" id="rq-next" aria-label="Next quote">&rarr;</button><span class="note" id="rq-samp" hidden><span class="sample">Sample</span></span></div>
+  </div></div>
 
   <div class="band"><div class="wrap mission">
     <blockquote>
@@ -651,6 +660,21 @@ const YS=['Before 2015','2015','2020','2023'],YE=['2014','2019','2022','2023 or 
 const yrs=v=>{const i=YEARS.map((o,k)=>String(v||'').includes(o)?k:-1).filter(k=>k>=0);if(!i.length)return '';if(i.length===1)return YEARS[i[0]];const a=i[0],b=i[i.length-1];return (a===4?'now':YS[a])+' to '+YE[b]};
 const card=(c,sample)=>`<article class="card"><div class="meta">${[isDo(c)?['DoDEA',regShort(c.region)].filter(Boolean).join(' '):c.st,yrs(c.years),c.plan].filter(Boolean).map(esc).join(' · ')}</div><h3>${isDo(c)?'A parent in a DoDEA school':'A parent in '+esc(c.st||'the U.S.')}</h3><p class="story${!sample&&String(c.story||'').length>320?' long':''}" style="margin:10px 0 0">${sample?"Example text. A parent's own words, reviewed and edited to remove names and identifying details, will appear here.":esc(c.story)}</p>${!sample&&String(c.story||'').length>320?'<button type="button" class="more" aria-expanded="false">Read more</button>':''}<div class="tags">${(c.moves||[]).slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></article>`;
 
+/* Rotating quotes: a short line from each approved story with words in it */
+const shortQ=t=>{t=String(t||'').replace(/\s+/g,' ').trim();if(!t)return '';const m=t.match(/^.{20,200}?[.!?](?=\s|$)/);if(m)return m[0];if(t.length<=200)return t;return t.slice(0,200).replace(/\s+\S*$/,'')+'\u2026'};
+const SAMPLE_Q=[{q:'Example quote. A short line from a reviewed story will rotate here.',w:'A parent in Washington'},{q:'Example quote. Each one comes from a story you approved.',w:'A parent in a DoDEA school'}];
+let RQ=[],rqI=0,rqT=null,rqPaused=false;
+const rqShow=i=>{if(!RQ.length)return;rqI=(i+RQ.length)%RQ.length;const el=document.getElementById('rq-text');el.style.opacity=0;setTimeout(()=>{el.textContent='\u201c'+RQ[rqI].q+'\u201d';document.getElementById('rq-who').textContent=RQ[rqI].w;el.style.opacity=1},matchMedia('(prefers-reduced-motion: reduce)').matches?0:250)};
+const rqStart=()=>{clearInterval(rqT);if(!rqPaused&&RQ.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)rqT=setInterval(()=>rqShow(rqI+1),8000)};
+const setQuotes=(data,mode)=>{RQ=mode==='sample'?SAMPLE_Q:data.filter(d=>d.story).map(d=>({q:shortQ(d.story),w:isDo(d)?'A parent in a DoDEA school':'A parent in '+d.st})).filter(x=>x.q).reverse();
+  show('quote-band',RQ.length>0);show('rq-samp',mode==='sample');['rq-prev','rq-pause','rq-next'].forEach(id=>show(id,RQ.length>1));if(RQ.length){rqShow(0);rqStart()}};
+document.getElementById('rq-prev').addEventListener('click',()=>{rqShow(rqI-1);rqStart()});
+document.getElementById('rq-next').addEventListener('click',()=>{rqShow(rqI+1);rqStart()});
+document.getElementById('rq-pause').addEventListener('click',e=>{rqPaused=!rqPaused;e.target.setAttribute('aria-pressed',rqPaused);e.target.textContent=rqPaused?'Play':'Pause';rqStart()});
+document.getElementById('quote-band').addEventListener('mouseenter',()=>clearInterval(rqT));
+document.getElementById('quote-band').addEventListener('mouseleave',rqStart);
+document.getElementById('quote-band').addEventListener('focusin',()=>clearInterval(rqT));
+
 /* Pattern charts */
 const bars=(id,list,key)=>{const rows=list.map(x=>[x,DATA.filter(d=>d[key].includes(x)).length/DATA.length]).sort((a,b)=>b[1]-a[1]);const mx=rows[0][1]||1;
   document.getElementById(id).innerHTML=rows.map(([l,v])=>`<div class="bar"><span class="lb">${esc(l)}</span><span class="tr"><span class="fl" style="display:block;width:${(v/mx*100).toFixed(1)}%"></span></span><span class="v">${Math.round(v*100)}%</span></div>`).join('')};
@@ -663,7 +687,7 @@ const render=(data,mode,problem)=>{
   ['samp-map','samp-cards','samp-pat'].forEach(id=>show(id,mode==='sample'));
   show('empty-map',empty);show('empty-pat',empty);show('pat-body',!empty);show('pat-units',!empty);show('chips',!empty);show('stories-band',!empty);
   if(problem)document.getElementById('empty-map-msg').textContent=problem;
-  draw();
+  draw();setQuotes(DATA,mode);
   const real=DATA.filter(d=>d.story).slice(-6).reverse();
   document.getElementById('cards').innerHTML=mode==='sample'?sampleCards.map(c=>card(c,true)).join(''):real.map(c=>card(c,false)).join('');
   show('stories-band',mode==='sample'||real.length>0);
