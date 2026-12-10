@@ -538,7 +538,7 @@ const formText=()=>FORM.map(f=>f.s?`\n== ${f.s.toUpperCase()} ==`:`\n${f.q} [${(
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)};
 /* Sends answers straight to the Google Form, which writes them to the PRIVATE sheet. Entry numbers come from the live form. */
 const FORM_POST="https://docs.google.com/forms/d/e/1FAIpQLScWHztU-YdIE6KPWIVgIz1Ll0tIT3Xvl2j2Xhb_VDAANMuJ4w/formResponse";
-const REGION_ENTRY=0; // DoDEA region: set to the Google Form entry id once that question exists (0 = not sent)
+const REGION_ENTRY=509298260; // DoDEA region question on the Google Form
 const ENTRY={state:154214114,region:REGION_ENTRY,years:794397106,grade:1784254198,plan:411630239,moves:1112833627,filed:427165732,outcome:306883443,proc:1051833551,worse:1295644229,ret:273157619,story:1782160302,toll:1995045053,zip:142085746,consent:210225045,email:856742819};
 const formEl=document.getElementById('form'),msgEl=document.getElementById('formmsg'),sendBtn=document.getElementById('sendbtn');
 formEl.addEventListener('submit',async e=>{
