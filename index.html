@@ -476,11 +476,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const MOVES=["Evaluation delayed past legal timelines","Evaluation refused, or told to wait and see","No Prior Written Notice after a decision","Prior Written Notice too vague to understand the reason","IEP or 504 plan not implemented","Services or minutes cut without data","Placement changed without notice or a meeting","Informal removals or shortened school days","Discipline for disability-related behavior without a manifestation determination","Restraint or isolation","Educational records request (FERPA) delayed or denied","Public records request stonewalled","Independent Educational Evaluation (IEE) request ignored or delayed","Decisions made before the meeting","Parent input left out of the IEP or 504 plan","Told a 504 or IEP wasn't needed because grades were fine","Procedural safeguards notice not provided","Pushed toward online school, homeschool, or another district"];
 const RET=["Stonewalling: emails and calls ignored","Harsher discipline for my child","Exclusion from class, activities, or field trips","Communication restricted to one contact person","Meetings held without me or rescheduled around me","Services reduced after I advocated","I was banned from campus or volunteering","Report made to CPS or police about my family","Truancy threats","Letters from the district's attorney","Labeled a hostile or difficult parent in records","Staff told not to speak with me","Records changed or missing after I asked for them"];
 const TOLL=["My stress, anxiety, or depression","My sleep or physical health","My job, income, or finances","Strain on my marriage, partner, or family","Feeling isolated or alone","My child's anxiety, mood, or behavior","My child missed school or didn't want to go","We changed schools, moved, or started homeschooling"];
+const YEARS=["Before 2015","2015 to 2019","2020 to 2022","2023 or later","Still happening now"];
 const FORM=[
  {s:"Where and when"},
  {id:"state",q:"State",t:"select",o:STATES.map(s=>s.n).sort()},
  {id:"zip",q:"First 3 digits of your ZIP code",t:"zip",h:"Optional. Just the first three digits, for example 992. We never ask for your full ZIP."},
- {id:"years",q:"About when did this happen?",t:"radio",o:["Before 2015","2015 to 2019","2020 to 2022","2023 or later","Still happening now"]},
+ {id:"years",q:"About when did this happen?",t:"check",h:"Check every time period that applies. If it went on for years, check each one.",o:YEARS},
  {id:"grade",q:"Your child's grade level at the time",t:"radio",o:["Preschool","Elementary","Middle school","High school","Transition (18 to 21)"]},
  {s:"Your child's plan"},
  {id:"plan",q:"What support did your child have, or need?",t:"radio",o:["IEP under IDEA","Section 504 plan","Both, at different times","Evaluation requested, no plan yet","Not sure"]},
@@ -624,7 +625,10 @@ document.getElementById('chips').addEventListener('click',e=>{const b=e.target.c
 
 /* Story cards */
 const sampleCards=[{st:"Washington",years:"2023 or later",plan:"IEP under IDEA",moves:[MOVES[0],MOVES[2],RET[0]]},{st:"Texas",years:"2020 to 2022",plan:"Section 504 plan",moves:[MOVES[15],MOVES[7]]},{st:"Ohio",years:"Still happening now",plan:"IEP under IDEA",moves:[MOVES[10],RET[3],RET[9]]}];
-const card=(c,sample)=>`<article class="card"><div class="meta">${[c.st,c.years,c.plan].filter(Boolean).map(esc).join(' · ')}</div><h3>A parent in ${esc(c.st||'the U.S.')}</h3><p class="story${!sample&&String(c.story||'').length>320?' long':''}" style="margin:10px 0 0">${sample?"Example text. A parent's own words, reviewed and edited to remove names and identifying details, will appear here.":esc(c.story)}</p>${!sample&&String(c.story||'').length>320?'<button type="button" class="more" aria-expanded="false">Read more</button>':''}<div class="tags">${(c.moves||[]).slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></article>`;
+/* Years: checkbox answers arrive as one cell. Show a span, e.g. "2015 to now". */
+const YS=['Before 2015','2015','2020','2023'],YE=['2014','2019','2022','2023 or later','now'];
+const yrs=v=>{const i=YEARS.map((o,k)=>String(v||'').includes(o)?k:-1).filter(k=>k>=0);if(!i.length)return '';if(i.length===1)return YEARS[i[0]];const a=i[0],b=i[i.length-1];return (a===4?'now':YS[a])+' to '+YE[b]};
+const card=(c,sample)=>`<article class="card"><div class="meta">${[c.st,yrs(c.years),c.plan].filter(Boolean).map(esc).join(' · ')}</div><h3>A parent in ${esc(c.st||'the U.S.')}</h3><p class="story${!sample&&String(c.story||'').length>320?' long':''}" style="margin:10px 0 0">${sample?"Example text. A parent's own words, reviewed and edited to remove names and identifying details, will appear here.":esc(c.story)}</p>${!sample&&String(c.story||'').length>320?'<button type="button" class="more" aria-expanded="false">Read more</button>':''}<div class="tags">${(c.moves||[]).slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></article>`;
 
 /* Pattern charts */
 const bars=(id,list,key)=>{const rows=list.map(x=>[x,DATA.filter(d=>d[key].includes(x)).length/DATA.length]).sort((a,b)=>b[1]-a[1]);const mx=rows[0][1]||1;
