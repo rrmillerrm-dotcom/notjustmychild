@@ -204,7 +204,7 @@ footer a{color:#fff}
       <p>Write what happened and what you have in writing. "The district never sent Prior Written Notice after the March meeting" is stronger, and safer, than a description of someone's character.</p>
       <p>Describe actions, not people. Instead of naming or describing a teacher, principal, or case manager, say "the school" or "the district."</p>
       <p>We protect every submission and never publish your contact details or raw answers. Still, no website can promise a court would never order its records released, so leave out anything you would not want seen by the district.</p>
-      <p>Your ZIP code is optional. Only its first three digits are shown, as a general area on the map, never your town or full ZIP.</p>
+      <p>We only ask for the first three digits of your ZIP code, and it's optional. It places you in a general area on the map. We never collect your full ZIP or your town.</p>
       <p>When we edit, we only remove words. We never add to or change the meaning of what you wrote.</p>
       <p class="note" id="formalt" hidden>Prefer a separate page? <a id="formlink" href="#share">Open the same questions as a Google Form</a>.</p>
     </div>
@@ -375,7 +375,7 @@ footer a{color:#fff}
     <h3>Patterns are not statistics</h3>
     <p>The counts on the Patterns page come only from families who chose to share here. They show what those families report. They are not a survey, a sample of all families, or a finding about any district.</p>
     <h3>Privacy</h3>
-    <p>Submissions are anonymous. We do not ask for names or contact information, and raw answers are kept private and never published. If you give a ZIP code, only its first three digits are ever shown, as a general area on the map, and in very sparsely populated areas we show only the state. We take care to protect them, but no website can guarantee that a court would never order records released.</p>
+    <p>Submissions are anonymous. We do not ask for names or contact information, and raw answers are kept private and never published. We ask only for the first three digits of a ZIP code, never the full ZIP. It is shown as a general area on the map, and in very sparsely populated areas we show only the state. We take care to protect them, but no website can guarantee that a court would never order records released.</p>
     <h3>Not legal advice</h3>
     <p>Nothing here is legal advice, and reading this site does not create an attorney relationship with anyone. Deadlines for complaints and hearings are short and differ by state. If you are considering a complaint or due process, contact your state's Parent Training and Information Center or Protection and Advocacy agency, listed on the Resources page.</p>
     <h3>Corrections and removal</h3>
@@ -410,7 +410,7 @@ const TOLL=["My stress, anxiety, or depression","My sleep or physical health","M
 const FORM=[
  {s:"Where and when"},
  {id:"state",q:"State",t:"select",o:STATES.map(s=>s.n).sort()},
- {id:"zip",q:"ZIP code",t:"zip",h:"Optional. Only the first three digits are ever shown, as a general area on the map. Your full ZIP code stays private."},
+ {id:"zip",q:"First 3 digits of your ZIP code",t:"zip",h:"Optional. Just the first three digits, for example 992. We never ask for your full ZIP."},
  {id:"years",q:"About when did this happen?",t:"radio",o:["Before 2015","2015 to 2019","2020 to 2022","2023 or later","Still happening now"]},
  {id:"grade",q:"Your child's grade level at the time",t:"radio",o:["Preschool","Elementary","Middle school","High school","Transition (18 to 21)"]},
  {s:"Your child's plan"},
@@ -436,7 +436,7 @@ const fq=(f,i)=>{
   const help=f.h?`<p class="help">${esc(f.h)}</p>`:'';
   if(f.t==='select')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<select id="q-${f.id}" name="${f.id}"><option value="">Choose one</option>${f.o.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`;
   if(f.t==='text')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<input type="${f.id==='email'?'email':'text'}" id="q-${f.id}" name="${f.id}"></div>`;
-  if(f.t==='zip')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<input type="text" id="q-${f.id}" name="${f.id}" inputmode="numeric" autocomplete="postal-code" maxlength="5" style="max-width:9em"></div>`;
+  if(f.t==='zip')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<input type="text" id="q-${f.id}" name="${f.id}" inputmode="numeric" autocomplete="off" maxlength="3" pattern="[0-9]{3}" style="max-width:6em"></div>`;
   if(f.t==='area')return `<div class="q"><label class="ql" for="q-${f.id}">${esc(f.q)}</label>${help}<textarea id="q-${f.id}" name="${f.id}"${f.max?` maxlength="${f.max}" rows="3"`:''}></textarea></div>`;
   const ty=f.t==='check'?'checkbox':'radio';
   return `<div class="q${f.id==='consent'?' req':''}" id="box-${f.id}"><fieldset><legend>${esc(f.q)}</legend>${help}<div class="opts">${f.o.map((o,j)=>`<label><input type="${ty}" name="${f.id}" id="q-${f.id}-${j}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div></fieldset></div>`;
@@ -454,7 +454,7 @@ formEl.addEventListener('submit',async e=>{
   const consentN=fd.getAll('consent').length,need=FORM.find(f=>f.id==='consent').o.length;
   consentBox.classList.toggle('bad',consentN<need);
   if(consentN<need){msgEl.textContent='Please tick all four boxes under "Before you submit".';consentBox.scrollIntoView({behavior:'smooth',block:'center'});return}
-  const zipv=String(fd.get('zip')||'').trim();if(zipv&&!/^\d{5}$/.test(zipv)){msgEl.textContent='Please enter a 5-digit ZIP code, or leave it blank.';document.getElementById('q-zip').focus();return}
+  const zipv=String(fd.get('zip')||'').trim();if(zipv&&!/^\d{3}$/.test(zipv)){msgEl.textContent='Please enter just the first 3 digits of your ZIP code, or leave it blank.';document.getElementById('q-zip').focus();return}
   if(!String(fd.get('story')||'').trim()&&!fd.getAll('moves').length){msgEl.textContent='Please check at least one thing that happened, or tell us in your own words.';return}
   const txt=String(fd.get('story')||'');
   const hits=[...new Set([].concat(
