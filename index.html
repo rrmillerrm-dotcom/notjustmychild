@@ -624,7 +624,7 @@ const toRecords=text=>{const rows=parseCSV(text);if(!rows.length)return[];const 
 const svg=document.getElementById('svg'),tip=document.getElementById('tip'),mapEl=document.getElementById('map');
 let DATA=[],byState={},byPlace={},filter=null,MODE='sample';
 const CH=[["All stories",null],["Delayed evaluation",MOVES[0]],["No Prior Written Notice",MOVES[2]],["Records stonewalled",MOVES[10]],["Informal removals",MOVES[7]],["Retaliation after filing","ret"],["Worse after filing","worse"]];
-const match=d=>!filter?true:filter==='ret'?d.filed&&d.ret.length>0:filter==='worse'?d.worse:d.moves.includes(filter);
+const match=d=>!filter?true:filter==='ret'?d.filed&&d.ret.length>0:filter==='worse'?d.filed&&d.worse:d.moves.includes(filter);
 document.getElementById('chips').innerHTML=CH.map((c,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i===0}">${esc(c[0])}</button>`).join('');
 const draw=()=>{
   const shapes=STATES.map(s=>`<path class="st${byState[s.n]?' hot':''}" d="${s.d}"><title>${esc(s.n)}</title></path>`).join('');
@@ -692,7 +692,7 @@ const render=(data,mode,problem)=>{
   document.getElementById('cards').innerHTML=mode==='sample'?sampleCards.map(c=>card(c,true)).join(''):real.map(c=>card(c,false)).join('');
   show('stories-band',mode==='sample'||real.length>0);
   if(!empty){bars('b-moves',MOVES,'moves');bars('b-ret',RET,'ret');{const tolled=DATA.some(d=>d.toll.length);show('toll-box',tolled);if(tolled)bars('b-toll',TOLL,'toll')}
-    units('u-worse','n-worse',DATA.filter(d=>d.worse).length,DATA.filter(d=>d.filed).length);
+    units('u-worse','n-worse',DATA.filter(d=>d.filed&&d.worse).length,DATA.filter(d=>d.filed).length);
     units('u-proc','n-proc',DATA.filter(d=>d.proc).length,DATA.filter(d=>d.procAsked).length);
     document.getElementById('pat-count').textContent=mode==='sample'?'':`Based on ${DATA.length} reviewed ${DATA.length===1?'story':'stories'}.`}
 };
