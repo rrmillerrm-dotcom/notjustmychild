@@ -212,12 +212,12 @@ footer a{color:#fff}
       <div class="mapgrid">
         <div class="mapwrap"><div class="emptybox" id="empty-map" hidden><h3>Be among the first.</h3><p id="empty-map-msg">No stories are on the map yet. When yours is, the next parent who lands here will see they aren't alone.</p><a class="btn" href="#share">Add your family</a></div><div class="map" id="map"><svg id="svg" viewBox="0 0 975 610" role="img" aria-label="Map of the United States with story locations"></svg><div class="tip" id="tip"></div></div></div>
         <div class="rail">
-          <div class="fig" id="f1">0<small>stories shared</small></div>
-          <div class="fig" id="f2">0<small>states</small></div>
-          <div class="fig" id="f3">0%<small id="f3l">match this pattern</small></div>
+          <div class="fig" id="f1">&hellip;<small>stories shared</small></div>
+          <div class="fig" id="f2">&hellip;<small>states</small></div>
+          <div class="fig" id="f3">&hellip;<small id="f3l">match this pattern</small></div>
         </div>
       </div>
-      <p id="samp-map" style="margin:18px 0 0"><span class="sample">Sample data</span> <span style="color:#eadcf2;font-size:14px">Dots are placeholders for layout only. The live map will read from the reviewed public sheet.</span></p>
+      <p id="samp-map" style="margin:18px 0 0" hidden></p>
     </div>
   </div>
 
@@ -307,7 +307,7 @@ footer a{color:#fff}
     <p>One family's experience can be waved away. Hundreds of families describing the same moves, in different states, cannot.</p>
   </div></div>
   <div class="band"><div class="wrap">
-    <p id="samp-pat"><span class="sample">Sample data</span> <span class="note">Every chart on this page runs on placeholder entries so you can see the layout. Nothing here is a finding yet.</span></p>
+    <p id="samp-pat" hidden></p>
     <div class="emptybox static" id="empty-pat" hidden><h3>Be among the first.</h3><p>The counts on this page fill in as reviewed stories come in. Every story makes the pattern harder to dismiss.</p><a class="btn" href="#share">Add your family</a></div>
     <div id="pat-body"><p class="note" id="pat-count"></p><p class="note">These counts come only from parents who chose to share their story here. They show what families report, not how often these things happen to all families.</p><div class="pgrid">
       <div><h3>What districts did</h3><p class="note">Share of stories reporting each move</p><div class="bars" id="b-moves"></div></div>
@@ -319,13 +319,13 @@ footer a{color:#fff}
     <div>
       <h3>Things got worse after filing</h3>
       <div class="units" id="u-worse"></div>
-      <div class="big" id="n-worse">0%</div>
+      <div class="big" id="n-worse">&hellip;</div>
       <p class="note">of parents who filed any complaint said things got worse for their child afterward.</p>
     </div>
     <div>
       <h3>The state looked at paperwork, not the child</h3>
       <div class="units" id="u-proc"></div>
-      <div class="big" id="n-proc">0%</div>
+      <div class="big" id="n-proc">&hellip;</div>
       <p class="note">of parents whose state complaint was decided against them said the state reviewed only whether procedures were followed, not whether their child actually received an appropriate education.</p>
     </div>
   </div></div>
@@ -356,10 +356,6 @@ footer a{color:#fff}
     </div>
     <div class="res" id="r-st"></div>
     <p class="note" style="margin-top:18px">Civil rights agencies differ a lot from state to state. Some take complaints about schools and public services, and some handle only jobs and housing. Read their intake page or call before you count on one, and keep in mind that the federal OCR deadline keeps running while you wait.</p>
-  </div></div>
-  <div class="band"><div class="wrap">
-    <h3>Washington State, in more detail</h3>
-    <div class="res" id="r-wa"></div>
     <p class="note" style="margin-top:24px">Links checked December 2026 against each agency's site or an official directory (ACL for disability rights agencies, the Center for Parent Information and Resources for parent centers, the Advocacy Institute's state complaint list for education agencies). Listing an organization doesn't mean it endorses this site. If a link is broken, tell us.</p>
   </div></div>
 </section>
@@ -426,7 +422,7 @@ footer a{color:#fff}
       <li><strong>In crisis:</strong> call or text 988, or text HOME to 741741. If someone is in danger, call 911.</li>
       <li><strong>Another parent who gets it:</strong> <a href="https://www.p2pusa.org/parents/" target="_blank" rel="noopener">Parent to Parent USA</a></li>
       <li><strong>Peer support after retaliation:</strong> <a href="https://www.whistleblowersofamerica.org/" target="_blank" rel="noopener">Whistleblowers of America</a> offers free peer support for people who were retaliated against for speaking up, and has a <a href="https://www.whistleblowersofamerica.org/learn-more/student-resources" target="_blank" rel="noopener">student resources page</a>.</li>
-      <li><strong>Your state's parent center:</strong> <a href="https://www.parentcenterhub.org/find-your-center/" target="_blank" rel="noopener">find yours here</a>. In Washington, <a href="https://wapave.org/" target="_blank" rel="noopener">PAVE</a>.</li>
+      <li><strong>Your state's parent center:</strong> <a href="https://www.parentcenterhub.org/find-your-center/" target="_blank" rel="noopener">find yours here</a>.</li>
       <li><strong>A therapist:</strong> ask your doctor or insurance for someone who works with trauma.</li>
     </ul>
     <p class="note">This is general information, not medical or legal advice. Listing an organization doesn't mean it endorses this site.</p>
@@ -460,7 +456,7 @@ footer a{color:#fff}
     <p>Nothing here is legal advice, and reading this site does not create an attorney relationship with anyone. Deadlines for complaints and hearings are short and differ by state. If you are considering a complaint or due process, contact your state's Parent Training and Information Center or Protection and Advocacy agency, listed on the Resources page.</p>
     <h3>Corrections and removal</h3>
     <p>If you believe a published story contains an error, or you submitted a story and want it taken down, write to us and we will review it promptly. Contributors can withdraw their story at any time.</p>
-    <p id="contactline" class="note">Contact address to be added before launch.</p>
+    <p id="contactline">Write to <a href="mailto:stories@notjustmychild.org">stories@notjustmychild.org</a>. Please do not include your child's name.</p>
   </div></div>
 </section>
 </main>
@@ -684,6 +680,7 @@ const show=(id,on)=>{const el=document.getElementById(id);if(el)el.hidden=!on};
 const render=(data,mode,problem)=>{
   DATA=data;MODE=mode;byState={};byPlace={};DATA.forEach(d=>{(byState[d.st]=byState[d.st]||[]).push(d);const p=placeOf(d);if(p){(byPlace[p.k]=byPlace[p.k]||{x:p.x,y:p.y,label:p.label,list:[]}).list.push(d)}});
   const empty=!DATA.length;
+  if(mode==='sample'){document.getElementById('samp-map').innerHTML='<span class="sample">Sample data</span> <span style="color:#eadcf2;font-size:14px">Dots are placeholders for layout only. The live map will read from the reviewed public sheet.</span>';document.getElementById('samp-pat').innerHTML='<span class="sample">Sample data</span> <span class="note">Every chart on this page runs on placeholder entries so you can see the layout. Nothing here is a finding yet.</span>'}
   ['samp-map','samp-cards','samp-pat'].forEach(id=>show(id,mode==='sample'));
   show('empty-map',empty);show('empty-pat',empty);show('pat-body',!empty);show('pat-units',!empty);show('chips',!empty);show('stories-band',!empty);
   if(problem)document.getElementById('empty-map-msg').textContent=problem;
@@ -712,11 +709,11 @@ const NAT=[["Parent Training and Information Centers","https://www.parentcenterh
 ["COPAA","https://connect.copaa.org/network/find-a-professional","The Council of Parent Attorneys and Advocates. Its directory lists special education attorneys and advocates who represent families, not districts."],
 ["Wrightslaw","https://www.wrightslaw.com/","Plain language explanations of special education law, sample letters, and the full text of IDEA and its regulations."],
 ["U.S. Office for Civil Rights","https://www.ed.gov/laws-and-policy/civil-rights-laws/file-complaint","The federal agency for disability discrimination and retaliation by schools under Section 504 and Title II of the ADA, including retaliation for filing a complaint or asking for services. Complaints are generally due within 180 days of the last act. Processing times have changed, so check before you rely on it."]];
-const WA=[["PAVE","https://wapave.org/","Washington's Parent Training and Information Center. Free help with IEPs, 504 plans, and parent to parent support across the state."],
-["Disability Rights Washington","https://www.disabilityrightswa.org/","Washington's Protection and Advocacy agency, with special education guides and a request for services line."],
-["Office of the Education Ombuds","https://www.oeo.wa.gov/en","A Governor's office, separate from OSPI, that helps families resolve concerns with schools informally. Free and confidential."],
-["OSPI community complaint","https://ospi.k12.wa.us/student-success/special-education/dispute-resolution/file-community-complaint","Washington's state special education complaint, formerly called a citizen complaint. OSPI investigates violations from the past year and must issue a decision within 60 days, unless extended. Its rules changed November 13, 2026."],
-["Washington State Human Rights Commission","https://www.hum.wa.gov/","Takes complaints of disability discrimination and retaliation in places of public accommodation, which can include public schools. Check its intake page for current deadlines."]];
+const WA=[["Parent center","PAVE","https://wapave.org/","Washington's Parent Training and Information Center. Free help with IEPs, 504 plans, and parent to parent support across the state."],
+["Disability rights agency","Disability Rights Washington","https://www.disabilityrightswa.org/","Washington's Protection and Advocacy agency, with special education guides and a request for services line."],
+["Informal help","Office of the Education Ombuds","https://www.oeo.wa.gov/en","A Governor's office, separate from OSPI, that helps families resolve concerns with schools informally. Free and confidential."],
+["State special education complaint","OSPI community complaint","https://ospi.k12.wa.us/student-success/special-education/dispute-resolution/file-community-complaint","Washington's state special education complaint, formerly called a citizen complaint. OSPI investigates violations from the past year and must issue a decision within 60 days, unless extended. Its rules changed November 13, 2026."],
+["Civil rights agency","Washington State Human Rights Commission","https://www.hum.wa.gov/","Takes complaints of disability discrimination and retaliation in places of public accommodation, which can include public schools. Check its intake page for current deadlines."]];
 /* State by state: name, PTI name ('' = see directory), P&A agency, P&A url, state complaint url, civil rights agency, url */
 const PCH='https://www.parentcenterhub.org/findurcenter/';
 const ST=[
@@ -780,21 +777,20 @@ const DO_RES=[sc('Parent rights','DoDEA special education for parents','https://
  sc('Informal help','DoDEA Ombuds and Resolution Services','https://www.dodea.edu/offices/ombuds-resolution-services','Confidential help working through a concern with a school, including mediation.'),
  sc('Discrimination and retaliation','DoDEA Civil Rights Program','https://www.dodea.edu/offices/civil-rights-program','Takes written reports of disability discrimination or retaliation, generally within 180 days. Disputes over IEP or 504 services go through the steps above.'),
  sc('Parent training','STOMP (Specialized Training of Military Parents)','https://wapave.org/?p=6059','A free parent center project for military families, in the U.S. and overseas.')];
-const showState=n=>{if(n===DO_LABEL){document.getElementById('r-st').innerHTML=DO_RES.join('');try{localStorage.setItem('njmc-state',n)}catch(e){}return}const s=ST.find(x=>x[0]===n);if(!s)return;const [nm,pti,pa,pau,sea,cr,cru]=s;
-  const out=[sc('Parent center',pti||`Parent centers in ${nm}`,nm==='Washington'?'https://wapave.org/':PCH+slug(nm)+'/',pti?'Free help understanding evaluations, IEPs, 504 plans, and your rights.':'This state has more than one center. The directory shows which one serves your area.'),
+const showState=n=>{if(n===DO_LABEL){document.getElementById('r-st').innerHTML=DO_RES.join('');try{localStorage.setItem('njmc-state-choice',n)}catch(e){}return}const s=ST.find(x=>x[0]===n);if(!s){document.getElementById('r-st').innerHTML='';return}const [nm,pti,pa,pau,sea,cr,cru]=s;
+  const out=nm==='Washington'?WA.map(w=>sc(...w)):[sc('Parent center',pti||`Parent centers in ${nm}`,PCH+slug(nm)+'/',pti?'Free help understanding evaluations, IEPs, 504 plans, and your rights.':'This state has more than one center. The directory shows which one serves your area.'),
    sc('Disability rights agency',pa,pau,'Can investigate abuse and neglect, give legal advice, and sometimes represent families in education cases.'),
    sc('State special education complaint',`${nm} education agency`,sea,'Where to file a state complaint when a district breaks IDEA rules. Deadlines are usually one year from the violation.')];
-  if(cr.trim())out.push(sc('Civil rights agency',cr,cru,'May take complaints of disability discrimination or retaliation. Check what it covers before filing.'));
+  if(nm!=='Washington'&&cr.trim())out.push(sc('Civil rights agency',cr,cru,'May take complaints of disability discrimination or retaliation. Check what it covers before filing.'));
   document.getElementById('r-st').innerHTML=out.join('');
-  try{localStorage.setItem('njmc-state',nm)}catch(e){}};
+  try{localStorage.setItem('njmc-state-choice',nm)}catch(e){}};
 const sp=document.getElementById('statepick');
-sp.innerHTML=ST.map(s=>`<option>${esc(s[0])}</option>`).join('')+`<option>${esc(DO_LABEL)}</option>`;
-let saved='Washington';try{saved=localStorage.getItem('njmc-state')||saved}catch(e){}
-sp.value=saved;if(!sp.value)sp.value='Washington';showState(sp.value);
+sp.innerHTML='<option value="">Select one</option>'+ST.map(s=>`<option>${esc(s[0])}</option>`).join('')+`<option>${esc(DO_LABEL)}</option>`;
+let saved='';try{saved=localStorage.getItem('njmc-state-choice')||''}catch(e){}
+sp.value=saved;if(!sp.value)sp.value='';showState(sp.value);
 sp.addEventListener('change',()=>showState(sp.value));
 const rc=([n,u,d])=>`<div class="card"><h3>${esc(n)}</h3><p>${esc(d)}</p><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))}</a></div>`;
 document.getElementById('r-nat').innerHTML=NAT.map(rc).join('');
-document.getElementById('r-wa').innerHTML=WA.map(rc).join('');
 
 /* Hash routing: each view becomes its own page on GitHub Pages */
 const VIEWS=['home','share','patterns','resources','care','disclaimer'];
